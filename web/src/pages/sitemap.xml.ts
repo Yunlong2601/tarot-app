@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { getCollection } from "astro:content";
 import { SITE_URL } from "../config.ts";
 import { cardIds, slug, spreadIds } from "../lib/data.ts";
 import { QUESTION_GUIDES } from "../lib/questions.ts";
@@ -8,12 +9,16 @@ import { BIRTH } from "../lib/birth.ts";
 import { CONTEXTS } from "../lib/contexts.ts";
 import { SIGNS } from "../lib/zodiac.ts";
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const blogSlugs = [...new Set((await getCollection("blog")).map((post) => post.data.route))];
   const paths = [
     "",
     "beta",
     "about",
     "read",
+    "pro",
+    "blog",
+    ...blogSlugs.map((s) => `blog/${s}`),
     "astrology",
     "methodology",
     "learn/connected-reading",
@@ -39,7 +44,6 @@ export const GET: APIRoute = () => {
     "tools/reading-sheet",
     "tools/bazi",
     "tools/ziwei",
-    "pro",
     "topics",
     ...TOPICS.map((t) => `topics/${t.slug}`),
     "questions",

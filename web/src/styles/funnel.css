@@ -1,0 +1,18 @@
+.email-signup, .pro-cta { margin: 2.5rem 0 0; }
+.email-signup h2, .pro-cta h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.email-signup-form { display: grid; gap: 0.8rem; max-width: 28rem; margin: 1rem 0; }
+.email-signup-form label { display: grid; gap: 0.35rem; font-weight: 600; }
+.email-signup-form input { font: inherit; padding: 0.7rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-2); color: var(--fg); }
+.blog-list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1rem; }
+.blog-list .panel { display: block; text-decoration: none; color: inherit; }
+.blog-list h2 { font-size: 1.7rem; }
+.blog-article { max-width: 44rem; }
+.blog-article h2 { margin-top: 2rem; }
+.blog-article ul, .blog-article ol { padding-left: 1.2rem; }
+.blog-funnel { display: grid; gap: 1rem; margin-top: 2.5rem; }
+.pro-grid { display: grid; gap: 1rem; margin: 1.5rem 0; }
+.pro-grid li { margin: 0.4rem 0; }
+.print-reading .sheet { display: block; }
+@media print {
+  .email-signup, .pro-cta, .blog-funnel { display: none !important; }
+}

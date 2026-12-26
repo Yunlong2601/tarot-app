@@ -1,5 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import ProCta from "../../../components/ProCta.astro";
 import { i18n, langPaths, type Locale } from "../../../i18n/index.ts";
 import { metaCopy } from "../../../i18n/metaphysics.ts";
 import "../../../styles/metaphysics.css";
@@ -53,12 +54,7 @@ const config = { copy: C, locale: lang, zh };
     <p class="muted center meta-note">{C.sampleNote} {C.localOnly}</p>
     <div data-out aria-live="polite"></div>
   </div>
-  <aside class="pro-cta no-print">
-    <p class="eyebrow">{C.proEyebrow}</p>
-    <h2>{C.proTitle}</h2>
-    <p>{C.proText}</p>
-    <a class="btn btn-gold" href={L.url("pro")}>{C.proCta}</a>
-  </aside>
+  <div class="no-print"><ProCta lang={lang} /></div>
 </Base>
 
 <script>

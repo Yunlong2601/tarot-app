@@ -1,7 +1,10 @@
 ---
 import '../../styles/reading-desk.css';
+import '../../styles/funnel.css';
 import { deskCopy } from '../../i18n/reading-desk';
 import type { SpreadPoint } from '../../lib/spread-stage';
+import EmailSignup from "../../components/EmailSignup.astro";
+import ProCta from "../../components/ProCta.astro";
 import CompanionConcept from "../../components/CompanionConcept.astro";
 import MotionControl from "../../components/MotionControl.astro";
 import Base from '../../layouts/Base.astro';
@@ -17,7 +20,7 @@ const L = i18n(lang), w = L.workspace, D = drawCopy(lang), desk = deskCopy(lang)
 const spreads: (Spread & {layout?:SpreadPoint[]})[] = spreadIds.map(id => ({ id, name: L.content.spreads[id].name, positions: L.content.spreads[id].positions, layout:APP_SPREADS[id]!.layout }));
 spreads.push(...freeDrawSpreads(D.freeSpread, D.position));
 const english = i18n("en");
-const config = { desk, draw:D, i:L.interactions, j:L.journey, g: L.growth, deck: readerDeck(L).map(c=>({...c,englishName:english.cards[c.id]!.name})), spreads, w, base: BASE, cardsUrl: L.url('cards'), up: L.t('card.upright'), rev: L.t('card.reversed'), more: L.t('reader.fullMeaning') };
+const config = { desk, draw:D, i:L.interactions, j:L.journey, g: L.growth, f: L.funnel, deck: readerDeck(L).map(c=>({...c,englishName:english.cards[c.id]!.name})), spreads, w, base: BASE, cardsUrl: L.url('cards'), up: L.t('card.upright'), rev: L.t('card.reversed'), more: L.t('reader.fullMeaning') };
 ---
 <Base title={w.seoTitle} description={w.description} path="read" noCta lang={lang}>
   <header class="page-head reading-head"><p class="eyebrow">ShenTarot / {desk.eyebrow}</p><h1>{desk.title}</h1><p class="lead">{w.description}</p></header>
@@ -62,7 +65,7 @@ const config = { desk, draw:D, i:L.interactions, j:L.journey, g: L.growth, deck:
     <section class="reflection-panel reading-reflection" id="saved-reflection">
       <div class="reflection-heading"><p class="eyebrow">02 / {w.reflection}</p><h2>{desk.reflectionTitle}</h2><p>{desk.reflectionNote}</p></div>
       <div class="reflection-writing"><label>{w.reflection}<textarea id="workspace-reflection" data-reflection data-writing maxlength="5000" rows="5" aria-describedby="reflection-count"></textarea><small id="reflection-count" data-counter-for="reflection" hidden></small></label>
-        <div class="action-row"><button class="btn btn-gold" type="button" data-save>{w.save}</button><button class="btn btn-ghost" type="button" data-export>{w.export} ↗</button><details class="reflection-options"><summary>{desk.options}</summary><div><button type="button" data-restore>{w.restore}</button><button type="button" data-copy>{w.copy}</button><button type="button" data-print>{w.print}</button><button type="button" data-delete>{w.delete}</button></div></details></div>
+        <div class="action-row"><button class="btn btn-gold" type="button" data-save>{w.save}</button><button class="btn btn-ghost" type="button" data-export>{w.export} ↗</button><button class="btn btn-ghost" type="button" data-export-md>{L.funnel.exportMarkdown} ↗</button><details class="reflection-options"><summary>{desk.options}</summary><div><button type="button" data-restore>{w.restore}</button><button type="button" data-copy>{w.copy}</button><button type="button" data-print>{L.funnel.printSheet}</button><button type="button" data-delete>{w.delete}</button></div></details></div>
         <p role="status" aria-live="polite" data-status></p><p class="reflection-storage">{w.storageNote}</p>
       </div>
     </section>
@@ -70,6 +73,8 @@ const config = { desk, draw:D, i:L.interactions, j:L.journey, g: L.growth, deck:
     <p class="muted reading-disclaimer">{w.disclaimer}</p>
     <article class="print-reading" data-print-reading></article>
   </div>
+  <EmailSignup lang={lang} />
+  <ProCta lang={lang} />
 </Base>
 <script is:inline>
   setTimeout(()=>{const loading=document.querySelector('[data-workspace-loading]');if(loading&&!loading.hidden){const failure=loading.querySelector('[data-workspace-failed]');if(failure)failure.hidden=false;const pending=loading.querySelector('[data-workspace-pending]');if(pending)pending.hidden=true;}},10000);

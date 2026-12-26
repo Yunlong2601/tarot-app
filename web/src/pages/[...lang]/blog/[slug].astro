@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content";
+import EmailSignup from "../../../components/EmailSignup.astro";
+import ProCta from "../../../components/ProCta.astro";
+import Base from "../../../layouts/Base.astro";
+import { blogPost, blogSlugs } from "../../../lib/blog.ts";
+import { fill, i18n, langPathsFor, type Locale } from "../../../i18n/index.ts";
+import { SHENETIC, SHENETIC_PROFILE } from "../../../lib/site-entities.ts";
+import "../../../styles/funnel.css";
+
+export async function getStaticPaths() {
+  const slugs = await blogSlugs();
+  return langPathsFor(slugs.map((slug) => ({ params: { slug }, props: { slug } })));
+}
+
+const { lang, slug } = Astro.props as { lang: Locale; slug: string };
+const L = i18n(lang);
+const F = L.funnel;
+const post = await blogPost(lang, slug);
+if (!post) throw new Error(`Missing blog post ${slug} for ${lang}`);
+const { Content } = await render(post);
+const page = new URL(L.url(`blog/${slug}`), Astro.site).href;
+const date = post.data.pubDate.toLocaleDateString(L.tag, { year: "numeric", month: "long", day: "numeric" });
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  inLanguage: post.data.lang === "zh-hans" ? "zh-Hans" : "en",
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  url: page,
+  mainEntityOfPage: page,
+  author: SHENETIC,
+  publisher: SHENETIC_PROFILE,
+}];
+---
+<Base title={`${post.data.title} · ShenTarot`} description={post.data.description} path={`blog/${slug}`} crumbs={[[F.nav, "blog"], [post.data.title, `blog/${slug}`]]} jsonLd={jsonLd} lang={lang}>
+  <article class="legal guide blog-article">
+    <p class="eyebrow">{F.blogEyebrow} · {fill(F.blogMinutes, { n: post.data.minutes })}</p>
+    <h1>{post.data.title}</h1>
+    <p class="lead">{post.data.description}</p>
+    <p class="muted">{fill(F.articlePublished, { date })}</p>
+    <p class="muted">{F.blogDisclaimer}</p>
+    <Content />
+    <p class="muted">{F.blogDisclaimer}</p>
+    <p><a href={L.url("blog")}>{F.articleBack}</a></p>
+  </article>
+  <div class="blog-funnel">
+    <EmailSignup lang={lang} />
+    <ProCta lang={lang} />
+  </div>
+</Base>
