@@ -1,0 +1,18 @@
+---
+import { checkoutHref } from "../lib/funnel.ts";
+import { i18n, type Locale } from "../i18n/index.ts";
+
+const { lang = "en" } = Astro.props as { lang?: Locale };
+const L = i18n(lang);
+const F = L.funnel;
+---
+<aside class="pro-cta panel">
+  <p class="eyebrow">{F.proEyebrow}</p>
+  <h2>{F.proCtaTitle}</h2>
+  <p>{F.proCtaLead}</p>
+  <p class="action-row">
+    <a class="btn btn-gold" href={checkoutHref(lang)}>{F.proCtaButton}</a>
+    <a class="btn btn-ghost" href={L.url("pro")}>{F.ctaPro}</a>
+  </p>
+  <p class="muted">{F.proDisclaimer}</p>
+</aside>

@@ -1,0 +1,55 @@
+---
+import EmailSignup from "../../../components/EmailSignup.astro";
+import ProCta from "../../../components/ProCta.astro";
+import Base from "../../../layouts/Base.astro";
+import { blogLang, blogPosts } from "../../../lib/blog.ts";
+import { fill, i18n, langPaths, type Locale } from "../../../i18n/index.ts";
+import { SHENETIC } from "../../../lib/site-entities.ts";
+import "../../../styles/funnel.css";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const L = i18n(lang);
+const F = L.funnel;
+const posts = await blogPosts(lang);
+const fallback = blogLang(lang) !== lang && lang !== "en";
+const jsonLd = [{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: F.blogH1,
+  description: F.blogDescription,
+  inLanguage: L.tag,
+  publisher: SHENETIC,
+  blogPost: posts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.data.title,
+    url: new URL(L.url(`blog/${post.data.route}`), Astro.site).href,
+    datePublished: post.data.pubDate.toISOString(),
+  })),
+}];
+---
+<Base title={F.blogTitle} description={F.blogDescription} path="blog" crumbs={[[F.nav, "blog"]]} jsonLd={jsonLd} lang={lang}>
+  <header class="page-head">
+    <p class="eyebrow">{F.blogEyebrow}</p>
+    <h1>{F.blogH1}</h1>
+    <p class="lead">{F.blogLead}</p>
+    {fallback && <p class="muted">{F.blogFallback}</p>}
+    <p class="muted">{F.blogDisclaimer}</p>
+  </header>
+  {posts.length ? (
+    <ol class="blog-list">
+      {posts.map((post) => (
+        <li>
+          <a class="panel" href={L.url(`blog/${post.data.route}`)}>
+            <p class="count">{fill(F.blogMinutes, { n: post.data.minutes })}</p>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <span class="link-arrow">{F.blogRead}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  ) : <p>{F.blogEmpty}</p>}
+  <EmailSignup lang={lang} />
+  <ProCta lang={lang} />
+</Base>

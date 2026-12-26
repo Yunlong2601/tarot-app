@@ -94,6 +94,10 @@ page URL, ShenTarot source name and Shenetic publisher for source identification
 - `SITE_URL`: where the site lives, `https://shentarot.com/`.
 - `APP_STORE_URL`, `PLAY_STORE_URL`: fill in when the apps are live. Until then
   pages say "Coming soon".
+- `NEWSLETTER_FORM_ACTION`: Kit (or other) form URL for the free reading-sheet
+  signup. Leave empty to show a direct PDF download instead.
+- `PRO_CHECKOUT_URL`: Stripe Payment Link or Gumroad URL for the one-time Pro
+  Pack. Leave empty until checkout is ready; buttons then open `/pro`.
 
 ## Publish on Cloudflare
 

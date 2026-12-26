@@ -1,6 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import EmailSignup from '../../../components/EmailSignup.astro';
+import ProCta from '../../../components/ProCta.astro';
 import Reader from '../../../components/Reader.astro';
+import '../../../styles/funnel.css';
 import { SITE_URL } from '../../../config';
 import { drawCopy } from '../../../i18n/draw';
 import { SHENETIC, SHENTAROT_WEBSITE } from '../../../lib/site-entities';
@@ -37,4 +40,6 @@ const jsonLd = [{
     <p><a href={url('spreads/horseshoe') + '#try'}>{L.content.spreads.horseshoe.name}</a> · <a href={url('spreads/celtic') + '#try'}>{L.content.spreads.celtic.name}</a></p>
     <footer class="muted"><p>{L.workspace.disclaimer} <a href={url('methodology')}>{L.growth.methodTitle}</a></p></footer>
   </section>
+  <EmailSignup lang={lang} />
+  <ProCta lang={lang} />
 </Base>

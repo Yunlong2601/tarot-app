@@ -1,3 +1,7 @@
+# Web publishing, email capture and Pro Pack funnel — 2026-12-26
+
+The website now has a journal (`/blog`, `/zh-hans/blog`) with four starter articles, RSS feeds, a cookie-free reading-sheet signup, and `/pro` pages for a one-time printable journal pack. `NEWSLETTER_FORM_ACTION` and `PRO_CHECKOUT_URL` stay empty until the owner pastes live URLs. Markdown export and a branded print sheet are on `/read`. This note does not claim a production deploy.
+
 # Two of Cups base and feelings references — 2026-11-09
 
 All eight base references distinguish the visible illustration, Waite's historical readings and the publisher booklet's reversed reading. An original book-swap example links to each orientation. The eight feelings pages use a separate conversation example, three short answers and a link to the general relationship guide. Both routes record AI-assisted source checks, with independent and native-language reviews pending.
