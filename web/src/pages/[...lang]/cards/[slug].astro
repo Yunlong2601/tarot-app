@@ -2,7 +2,8 @@
 import { CARD_EVIDENCE } from "../../../lib/editorial";
 import Linked from "../../../components/Linked.astro";
 import ReferenceSource from "../../../components/ReferenceSource.astro";
-import BetaInvite from "../../../components/BetaInvite.astro";
+import EmailSignup from "../../../components/EmailSignup.astro";
+import "../../../styles/funnel.css";
 import ResumeWorkspace from "../../../components/ResumeWorkspace.astro";
 import Base from "../../../layouts/Base.astro";
 import Tabs from "../../../components/Tabs.astro";
@@ -262,7 +263,7 @@ const jsonLd = [
       <img src={`${BASE}cards/art/${next}.jpg`} alt="" loading="lazy" width="150" height="257" />
     </a>
   </nav>
-<BetaInvite lang={lang} contextual/>
+<EmailSignup lang={lang} compact />
 </Base>
 
 <script>

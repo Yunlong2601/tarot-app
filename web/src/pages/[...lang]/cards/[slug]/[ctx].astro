@@ -2,6 +2,8 @@
 import ReferenceSource from "../../../../components/ReferenceSource.astro";
 import Linked from "../../../../components/Linked.astro";
 import Base from "../../../../layouts/Base.astro";
+import EmailSignup from "../../../../components/EmailSignup.astro";
+import "../../../../styles/funnel.css";
 import SearchGrowthNotes from "../../../../components/SearchGrowthNotes.astro";
 import { BASE } from "../../../../config.ts";
 import { cardIds, slug, type CardId } from "../../../../lib/data.ts";
@@ -138,4 +140,5 @@ const tryHref = u(evidence?.continuePath ?? (ctx === "yes-or-no" ? "tools/yes-no
     <p class="lead">{evidenceCopy?.continueText ?? ui.tryText}</p>
     <p><a class="btn btn-gold" href={tryHref}>{evidenceCopy?.continueLabel ?? ui.tryCta}</a></p>
   </section>
+  <EmailSignup lang={lang} compact />
 </Base>

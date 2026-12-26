@@ -2,7 +2,7 @@
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 const locales = ['', 'zh-hans/', 'zh-hant/', 'es/', 'de/', 'ja/', 'fr/', 'ru/'];
-const routes = ['', 'read', 'astrology', 'cards', 'cards/cups-queen', 'spreads/three', 'spreads/three-decision', 'spreads/celtic', 'learn', 'zodiac/aries', 'methodology', 'learn/connected-reading', 'learn/beginner-reference', 'learn/practice', 'cards/major-17-star', 'cards/pentacles-two', 'cards/pentacles-eight', 'cards/major-01-magician', 'learn/reversed-cards', 'learn/how-to-read-tarot'];
+const routes = ['', 'read', 'pro', 'blog', 'blog/three-card-spread', 'blog/card-combinations', 'astrology', 'cards', 'cards/cups-queen', 'spreads/three', 'spreads/three-decision', 'spreads/celtic', 'learn', 'zodiac/aries', 'methodology', 'learn/connected-reading', 'learn/beginner-reference', 'learn/practice', 'cards/major-17-star', 'cards/pentacles-two', 'cards/pentacles-eight', 'cards/major-01-magician', 'learn/reversed-cards', 'learn/how-to-read-tarot'];
 function output(path) {
   const clean = decodeURIComponent(path).replace(/^\//,'');
   return [join('dist',clean || 'index.html'),join('dist',`${clean}.html`),join('dist',clean,'index.html')].find(p=>existsSync(p) && statSync(p).isFile());
@@ -27,7 +27,7 @@ for (const loc of locales) for (const route of routes) {
   checked++;
 }
 const sitemap = readFileSync('dist/sitemap.xml','utf8');
-for (const loc of locales) for (const route of ['read','astrology','methodology','learn/connected-reading','learn/beginner-reference','learn/practice']) if (!sitemap.includes(`https://shentarot.com/${loc}${route}</loc>`)) throw new Error(`Missing sitemap ${loc}${route}`);
+for (const loc of locales) for (const route of ['read','pro','blog','blog/three-card-spread','blog/card-combinations','astrology','methodology','learn/connected-reading','learn/beginner-reference','learn/practice']) if (!sitemap.includes(`https://shentarot.com/${loc}${route}</loc>`)) throw new Error(`Missing sitemap ${loc}${route}`);
 console.log(`${checked} production pages: links, assets, locale metadata and new sitemap entries passed.`);
 // Prevent marketing/schema from silently claiming an unavailable website AI flow.
 for (const loc of locales) {

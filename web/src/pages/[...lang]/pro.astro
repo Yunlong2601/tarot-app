@@ -1,0 +1,45 @@
+---
+import EmailSignup from "../../components/EmailSignup.astro";
+import Base from "../../layouts/Base.astro";
+import { checkoutConfigured, checkoutHref } from "../../lib/funnel.ts";
+import { i18n, langPaths, type Locale } from "../../i18n/index.ts";
+import "../../styles/funnel.css";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const L = i18n(lang);
+const F = L.funnel;
+const live = checkoutConfigured();
+---
+<Base title={F.proTitle} description={F.proDescription} path="pro" crumbs={[[F.footerPro, "pro"]]} lang={lang}>
+  <header class="page-head">
+    <p class="eyebrow">{F.proEyebrow}</p>
+    <h1>{F.proH1}</h1>
+    <p class="lead">{F.proLead}</p>
+    <p>{F.proOneTime}</p>
+    <p class="action-row">
+      {live
+        ? <a class="btn btn-gold" href={checkoutHref(lang)}>{F.proCheckout}</a>
+        : <span class="btn btn-gold" aria-disabled="true">{F.proCheckoutSoon}</span>}
+      <a class="btn btn-ghost" href={L.url("read")}>{F.ctaRead}</a>
+    </p>
+    {!live && <p class="muted">{F.proCheckoutNote}</p>}
+    <p class="muted">{F.proDisclaimer}</p>
+  </header>
+  <section class="panel">
+    <h2>{F.proIncludesTitle}</h2>
+    <ul class="pro-grid">{F.proIncludes.map((item) => <li>{item}</li>)}</ul>
+  </section>
+  <section class="section">
+    <h2>{F.proFreeTitle}</h2>
+    <p>{F.proFreeLead}</p>
+    <p>
+      <a href={L.url("tools/random-card")}>{L.t("footer.random")}</a>
+      · <a href={L.url("tools/combinations")}>{L.t("footer.combinations")}</a>
+      · <a href={L.url("tools/elements")}>{L.t("footer.elements")}</a>
+      · <a href={L.url("tools/reading-sheet")}>{L.t("sheet.crumb")}</a>
+      · <a href={L.url("read")}>{L.workspace.title}</a>
+    </p>
+  </section>
+  <EmailSignup lang={lang} />
+</Base>

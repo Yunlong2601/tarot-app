@@ -13,7 +13,9 @@ import type journey from '../i18n/en/journey.json';
 import { fill } from '../i18n/fill';
 import type { ReaderCard } from '../lib/data';
 import type en from '../i18n/en/workspace.json';
-type Config = { desk:DeskCopy; draw:DrawCopy; i: typeof interactionCopy; j: typeof journey; g: typeof growth; deck: (ReaderCard & {englishName:string})[]; spreads: (Spread & {layout?:SpreadPoint[]})[]; w: typeof en; base: string; cardsUrl: string; up: string; rev: string; more: string };
+import type funnel from '../i18n/en/funnel.json';
+import { reflectionMarkdown } from '../lib/workspace-export';
+type Config = { desk:DeskCopy; draw:DrawCopy; i: typeof interactionCopy; j: typeof journey; g: typeof growth; f: typeof funnel; deck: (ReaderCard & {englishName:string})[]; spreads: (Spread & {layout?:SpreadPoint[]})[]; w: typeof en; base: string; cardsUrl: string; up: string; rev: string; more: string };
 for (const root of document.querySelectorAll<HTMLElement>('[data-workspace]')) {
   void (async () => {
   const cfg: Config = JSON.parse(root.dataset.config!);
@@ -135,6 +137,15 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-workspace]')) {
     const s = currentSpread();
     return [w.title, s.name, '', `${w.question}: ${draft.question}`, `${w.impression}: ${draft.impression}`, '', ...draft.cards.map((p, i) => { const c = cfg.deck.find(c => c.id === p.id); return `${i + 1}. ${s.positions[i]}: ${c ? `${c.name} — ${p.reversed ? cfg.rev : cfg.up}\n${p.reversed ? c.rev : c.up}` : w.selectCard}`; }), '', ...connectionText(), '', `${w.reflection}:\n${draft.reflection}`, '', w.practiceHint, w.disclaimer].join('\n');
   }
+  function markdown() {
+    fields();
+    const s = currentSpread();
+    const cards = Object.fromEntries(cfg.deck.map(c => [c.id, { name: c.name, up: c.up, rev: c.rev }]));
+    return reflectionMarkdown({ title: w.title, question: w.question, impression: w.impression, reflection: w.reflection, selectCard: w.selectCard, practiceHint: w.practiceHint, disclaimer: w.disclaimer, upright: cfg.up, reversed: cfg.rev }, s.name, s.positions, draft, cards, connectionText());
+  }
+  function download(name: string, body: string, type: string) {
+    const url = URL.createObjectURL(new Blob([body], { type })); const a = el('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   async function selectSpread(next: Spread) {
     fields();
     if (losesCards(draft,next) && !await confirmOverwrite(j.shrinkWarning,next.name)) {
@@ -172,9 +183,29 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-workspace]')) {
   };
   find<HTMLButtonElement>('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(text()); status.textContent = w.copied; } catch { status.textContent = w.copyError; } };
   find<HTMLButtonElement>('[data-export]').onclick = () => {
-    const url = URL.createObjectURL(new Blob([text()], { type: 'text/plain;charset=utf-8' })); const a = el('a'); a.href = url; a.download = 'shentarot-reflection.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); status.textContent = w.exported;
+    download('shentarot-reflection.txt', text(), 'text/plain;charset=utf-8'); status.textContent = w.exported;
   };
-  function preparePrint() { const area = find<HTMLElement>('[data-print-reading]'); area.replaceChildren(el('h1', w.title), el('pre', text())); }
+  find<HTMLButtonElement>('[data-export-md]').onclick = () => {
+    download('shentarot-reflection.md', markdown(), 'text/markdown;charset=utf-8'); status.textContent = cfg.f.exportedMarkdown;
+  };
+  function preparePrint() {
+    fields();
+    const area = find<HTMLElement>('[data-print-reading]');
+    const s = currentSpread();
+    const sheet = el('section'); sheet.className = 'sheet';
+    sheet.append(el('p', cfg.f.sheetBrand), el('h1', w.title), el('p', s.name));
+    sheet.append(el('p', `${w.question}: ${draft.question || '—'}`), el('p', `${w.impression}: ${draft.impression || '—'}`));
+    const list = el('ol');
+    draft.cards.forEach((pick, i) => {
+      const item = el('li');
+      const card = cfg.deck.find(c => c.id === pick.id);
+      item.append(el('b', s.positions[i] || ''), el('p', card ? `${card.name} — ${pick.reversed ? cfg.rev : cfg.up}` : w.selectCard));
+      if (card) item.append(el('p', pick.reversed ? card.rev : card.up));
+      list.append(item);
+    });
+    sheet.append(list, el('p', `${w.reflection}:`), el('p', draft.reflection || '—'), el('p', w.disclaimer), el('p', cfg.f.sheetDisclaimer));
+    area.replaceChildren(sheet);
+  }
   find<HTMLButtonElement>('[data-print]').onclick = () => { preparePrint(); window.print(); };
   window.addEventListener('beforeprint', preparePrint);
   try { const saved: unknown = JSON.parse(sessionStorage.getItem(draftKey) ?? 'null'); if (validDraft(saved, cfg.spreads, ids)) draft = saved; else if (saved) status.textContent = w.invalid; }
