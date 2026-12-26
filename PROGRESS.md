@@ -1,3 +1,7 @@
+# BaZi and Zi Wei browser tools — 2026-12-26
+
+Added client-side `/tools/bazi` and `/tools/ziwei` pages, with Simplified Chinese routes, a daily lunar almanac, Markdown export, print/PDF, and a link to the Pro Pack. Calculations stay in the browser. Not deployed.
+
 # Web publishing, email capture and Pro Pack funnel — 2026-12-26
 
 The website now has a journal (`/blog`, `/zh-hans/blog`) with four starter articles, RSS feeds, a cookie-free reading-sheet signup, and `/pro` pages for a one-time printable journal pack. `NEWSLETTER_FORM_ACTION` and `PRO_CHECKOUT_URL` stay empty until the owner pastes live URLs. Markdown export and a branded print sheet are on `/read`. This note does not claim a production deploy.

@@ -3,16 +3,19 @@ import Base from "../../../layouts/Base.astro";
 import Tabs from "../../../components/Tabs.astro";
 import { BASE } from "../../../config.ts";
 import { i18n, langPaths, type Locale } from "../../../i18n/index.ts";
+import { metaCopy } from "../../../i18n/metaphysics.ts";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Locale };
 const L = i18n(lang);
 const { t, url: u } = L;
+const M = metaCopy(lang);
 
 const GROUPS = [
   { id: "readings", hrefs: ["tools/yes-no", "tools/daily-card", "spreads", "tools/weekly-draw", "tools/random-card", "tools/combinations", "tools/elements"] },
   { id: "birthday", hrefs: ["tools/birth-card", "tools/year-card", "tools/love-compatibility", "tools/zodiac-tarot", "tools/life-path"] },
   { id: "fun", hrefs: ["tools/which-card-are-you", "cards", "tools/reading-sheet"] },
+  { id: "metaphysics", hrefs: ["tools/bazi", "tools/ziwei"] },
 ];
 const ART: Record<string, string[]> = {
   "tools/yes-no": ["major_19_sun", "major_10_wheel_of_fortune", "major_18_moon"],
@@ -30,8 +33,16 @@ const ART: Record<string, string[]> = {
   "tools/weekly-draw": ["wands_eight", "pentacles_three", "cups_six"],
   "tools/reading-sheet": ["swords_page", "major_02_high_priestess", "pentacles_eight"],
   cards: ["major_00_fool", "major_01_magician", "major_02_high_priestess"],
+  "tools/bazi": ["major_09_hermit", "major_10_wheel_of_fortune", "major_21_world"],
+  "tools/ziwei": ["major_17_star", "major_18_moon", "major_19_sun"],
 };
 const key = (href: string) => href.replace("tools/", "");
+const tile = (href: string) => {
+  if (href === "tools/bazi") return { title: M.baziTile, text: M.baziTileText };
+  if (href === "tools/ziwei") return { title: M.ziweiTile, text: M.ziweiTileText };
+  return { title: t(`tools.list.${key(href)}.title`), text: t(`tools.list.${key(href)}.text`) };
+};
+const groupLabel = (id: string) => (id === "metaphysics" ? M.toolsGroup : t(`tools.groups.${id}`));
 ---
 <Base
   title={t("tools.title")}
@@ -45,7 +56,7 @@ const key = (href: string) => href.replace("tools/", "");
     <h1>{t("tools.h1")}</h1>
     <p class="lead">{t("tools.lead")}</p>
   </header>
-  <Tabs label={t("tools.kinds")} tabs={GROUPS.map((g) => ({ id: g.id, label: t(`tools.groups.${g.id}`) }))}>
+  <Tabs label={t("tools.kinds")} tabs={GROUPS.map((g) => ({ id: g.id, label: groupLabel(g.id) }))}>
     {GROUPS.map((g) => (
       <div class="grid-2" data-panel={g.id}>
         {g.hrefs.map((h) => (
@@ -53,7 +64,7 @@ const key = (href: string) => href.replace("tools/", "");
             <div class="mini" aria-hidden="true">
               {ART[h]!.map((id) => <img src={`${BASE}cards/art/${id}.jpg`} alt="" loading="lazy" width="150" height="257" />)}
             </div>
-            <div><h3>{t(`tools.list.${key(h)}.title`)}</h3><p>{t(`tools.list.${key(h)}.text`)}</p><span class="link-arrow">{t("tools.open")}</span></div>
+            <div><h3>{tile(h).title}</h3><p>{tile(h).text}</p><span class="link-arrow">{t("tools.open")}</span></div>
           </a>
         ))}
       </div>
