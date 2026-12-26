@@ -1,0 +1,39 @@
+---
+import { NEWSLETTER_FORM_ACTION } from "../config.ts";
+import { newsletterConfigured, readingSheetPdf } from "../lib/funnel.ts";
+import { i18n, type Locale } from "../i18n/index.ts";
+
+const { lang = "en", compact = false } = Astro.props as { lang?: Locale; compact?: boolean };
+const L = i18n(lang);
+const F = L.funnel;
+const configured = newsletterConfigured();
+const pdf = readingSheetPdf(lang);
+---
+<aside class:list={["email-signup", "panel", { compact }]} id="reading-sheet-signup">
+  <p class="eyebrow">{F.emailTitle}</p>
+  {configured ? (
+    <>
+      <h2>{F.emailTitle}</h2>
+      <p>{F.emailLead}</p>
+      <form class="email-signup-form" action={NEWSLETTER_FORM_ACTION} method="post">
+        <label>
+          {F.emailLabel}
+          <input type="email" name="email_address" autocomplete="email" required placeholder={F.emailPlaceholder} />
+        </label>
+        <button class="btn btn-gold" type="submit">{F.emailSubmit}</button>
+      </form>
+      <p class="muted">{F.emailPrivacy}</p>
+      <p><a href={pdf}>{F.emailDownload}</a> · <a href={L.url("tools/reading-sheet")}>{F.emailPrint}</a></p>
+    </>
+  ) : (
+    <>
+      <h2>{F.emailFallbackTitle}</h2>
+      <p>{F.emailFallbackLead}</p>
+      <p class="action-row">
+        <a class="btn btn-gold" href={pdf}>{F.emailDownload}</a>
+        <a class="btn btn-ghost" href={L.url("tools/reading-sheet")}>{F.emailPrint}</a>
+      </p>
+    </>
+  )}
+  <p class="muted">{F.blogDisclaimer}</p>
+</aside>

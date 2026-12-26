@@ -500,6 +500,8 @@ option { background:var(--bg-2); color:var(--fg); }
   body:has([data-workspace]) .site-header, body:has([data-workspace]) .site-footer, body:has([data-workspace]) main > .wrap > :not([data-workspace]), [data-workspace] > :not(.print-reading) { display:none !important; }
   [data-workspace] .print-reading { display:block; color:#000; background:#fff; }
   .print-reading pre { white-space:pre-wrap; overflow-wrap:anywhere; font:12pt/1.5 serif; }
+  .print-reading .sheet { border:none; margin:0; padding:0; max-width:none; }
+  .print-reading .sheet h1, .print-reading .sheet b { color:#000; }
   body:has([data-workspace]) { background:#fff; }
 }
 .spread-figure { margin:1rem 0; }

@@ -1,7 +1,10 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import EmailSignup from "../../../components/EmailSignup.astro";
+import ProCta from "../../../components/ProCta.astro";
 import { spreadIds } from "../../../lib/data.ts";
 import { i18n, langPaths, type Locale } from "../../../i18n/index.ts";
+import "../../../styles/funnel.css";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Locale };
@@ -41,9 +44,13 @@ const sheets = spreadIds.map((id) => ({ id, ...L.content.spreads[id as keyof typ
       </ol>
       <p><b>{t("sheet.takeaway")}</b></p>
       <span class="sheet-lines"></span>
-      <p class="sheet-foot">shentarot.com</p>
+      <p class="sheet-foot">shentarot.com · {L.funnel.sheetDisclaimer}</p>
     </section>
   ))}
+  <div class="no-print">
+    <EmailSignup lang={lang} />
+    <ProCta lang={lang} />
+  </div>
 </Base>
 
 <script>

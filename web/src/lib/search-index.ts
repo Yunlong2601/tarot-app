@@ -24,5 +24,7 @@ export function buildSearchIndex(locale: Locale): SearchEntry[] {
       href:L.url(`learn/${id}`), description:L.learn.guides[id].description,
       keywords:[id, english.learn.guides[id].title], aliases:[english.learn.guides[id].title]})),
     {id:'connected-reading',type:'learn' as const,title:L.growth.exampleTitle,href:L.url('learn/connected-reading'),description:L.growth.exampleLead,keywords:['connect cards',english.growth.exampleTitle]},
+    {id:'blog',type:'learn' as const,title:L.funnel.blogH1,href:L.url('blog'),description:L.funnel.blogLead,keywords:['journal','blog',english.funnel.blogH1]},
+    {id:'pro',type:'learn' as const,title:L.funnel.proH1,href:L.url('pro'),description:L.funnel.proLead,keywords:['pro pack','journal',english.funnel.proH1]},
   ];
 }
