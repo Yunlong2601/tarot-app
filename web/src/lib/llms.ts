@@ -77,6 +77,8 @@ export function llmsTxt() {
     "## Free tools",
     "",
     ...TOOLS.map((k) => `- [${t(`tools.list.${k}.title`)}](${link(`tools/${k}`)}): ${t(`tools.list.${k}.text`)}`),
+    `- [BaZi and lunar almanac](${link("tools/bazi")}): Four Pillars, Five Elements, Ten Gods, Nayin and today's lunar almanac. Entertainment and self-reflection only.`,
+    `- [Zi Wei Dou Shu chart](${link("tools/ziwei")}): 12-palace astrolabe with major stars, brightness and reflection prompts. Entertainment and self-reflection only.`,
     "",
     "## Optional",
     "",

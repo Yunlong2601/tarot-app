@@ -1,3 +1,7 @@
+# BaZi and Zi Wei browser tools — 2026-12-26
+
+Added client-side `/tools/bazi` and `/tools/ziwei` pages, with Simplified Chinese routes, a daily lunar almanac, Markdown export, print/PDF, and a Pro printable-pack link. Calculations stay in the browser. Not deployed.
+
 # Two of Cups base and feelings references — 2026-11-09
 
 All eight base references distinguish the visible illustration, Waite's historical readings and the publisher booklet's reversed reading. An original book-swap example links to each orientation. The eight feelings pages use a separate conversation example, three short answers and a link to the general relationship guide. Both routes record AI-assisted source checks, with independent and native-language reviews pending.
