@@ -6,9 +6,9 @@ import { i18n, langPaths, type Locale } from "../../../i18n/index.ts";
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Locale };
 const L = i18n(lang);
-const { t } = L;
+const { t, url: u } = L;
 
-const config = JSON.stringify({ view: L.view, deck: meaningDeck(L).filter((c) => c.suit === null), t: L.ui.compat, elements: L.ui.elements, share: L.ui.share });
+const config = JSON.stringify({ view: L.view, deck: meaningDeck(L).filter((c) => c.suit === null), t: L.ui.compat, elements: L.ui.elements, share: L.ui.share, reflect: L.ui.reflect, disclaimer: t("iching.disclaimer"), proHref: u("pro"), h1: t("compat.h1") });
 ---
 <Base
   title={t("compat.title")}
@@ -17,21 +17,22 @@ const config = JSON.stringify({ view: L.view, deck: meaningDeck(L).filter((c) =>
   crumbs={[[t("toolsCrumb"), "tools"], [t("compat.crumb"), "tools/love-compatibility"]]}
   lang={lang}
 >
-  <header class="page-head center">
+  <header class="page-head center no-print">
     <p class="eyebrow">{t("freeTool")}</p>
     <h1>{t("compat.h1")}</h1>
     <p class="lead">{t("compat.lead")}</p>
+    <p class="muted">{t("iching.disclaimer")}</p>
   </header>
   <div data-compat>
     <script type="application/json" data-config set:html={config.replace(/</g, "\\u003c")} />
-    <div class="panel tool-panel">
+    <div class="panel tool-panel no-print">
       <label>{t("compat.yours")} <input type="date" data-a /></label>
       <label>{t("compat.theirs")} <input type="date" data-b /></label>
       <button class="btn btn-gold" type="button" data-go>{t("compat.button")}</button>
     </div>
     <div class="results" data-out aria-live="polite"></div>
   </div>
-  <section class="section" style="padding-bottom:0">
+  <section class="section no-print" style="padding-bottom:0">
     <h2>{t("howItWorks")}</h2>
     <p>{t("compat.how")}</p>
     <p class="muted">{t("compat.note")}</p>
@@ -42,6 +43,7 @@ const config = JSON.stringify({ view: L.view, deck: meaningDeck(L).filter((c) =>
   import { birthCards, parseDate } from "../../../lib/numerology.ts";
   import { cardResult, el, readConfig, type View } from "../../../lib/cardView.ts";
   import { shareButtons, type ShareText } from "../../../lib/share.ts";
+  import { reflectionActions, sheetMarkdown, type ReflectCopy } from "../../../lib/reflect-export.ts";
   import type { MeaningCard } from "../../../lib/data.ts";
   import { fill } from "../../../i18n/fill.ts";
 
@@ -53,7 +55,7 @@ const config = JSON.stringify({ view: L.view, deck: meaningDeck(L).filter((c) =>
   };
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-compat]")) {
-    const cfg = readConfig<{ view: View; deck: MeaningCard[]; t: Record<string, string> & { rel: Record<string, string> }; elements: Record<string, string>; share: ShareText & Record<string, string> }>(root);
+    const cfg = readConfig<{ view: View; deck: MeaningCard[]; t: Record<string, string> & { rel: Record<string, string> }; elements: Record<string, string>; share: ShareText & Record<string, string>; reflect: ReflectCopy; disclaimer: string; proHref: string; h1: string }>(root);
     const T = cfg.t;
     const elName = (e: string) => cfg.elements[e.toLowerCase()] ?? e;
     const byN = (n: number) => cfg.deck.find((c) => c.n === n)!;
@@ -85,10 +87,20 @@ const config = JSON.stringify({ view: L.view, deck: meaningDeck(L).filter((c) =>
         cards: [{ id: ca.id, name: ca.name, label: T.yourCard }, { id: cb.id, name: cb.name, label: T.theirCard }],
         file: `shentarot-${ca.slug}-${cb.slug}`,
       }), cfg.share));
+      const kit = reflectionActions({
+        copy: cfg.reflect,
+        proHref: cfg.proHref,
+        file: `shentarot-${ca.slug}-${cb.slug}.md`,
+        markdown: () => sheetMarkdown(cfg.h1, [title, T.rel[relation(ca.el, cb.el)]!, `${T.yourCard}: ${ca.name}`, ca.love || ca.core, `${T.theirCard}: ${cb.name}`, cb.love || cb.core], kit.notes(), cfg.disclaimer),
+      });
+      const sheet = el("article", "print-sheet");
+      sheet.append(el("h1", "", cfg.h1), el("p", "", title), el("p", "", T.rel[relation(ca.el, cb.el)]!), el("p", "muted", cfg.disclaimer));
       out.replaceChildren(
         cardResult(ca, cfg.view, T.yourCard!, ca.love || ca.core),
         cardResult(cb, cfg.view, T.theirCard!, cb.love || cb.core),
         panel,
+        kit.wrap,
+        sheet,
       );
     };
   }

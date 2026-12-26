@@ -1,3 +1,7 @@
+# I Ching tool and numerology reflection sheets — 2026-12-26
+
+The website now has a browser-only I Ching tool at `/tools/i-ching` (and `/zh-hans/tools/i-ching`) with a three-coin cast, primary, changing, relating and nuclear hexagrams, SVG bars, notes, print/PDF and Markdown export. Life path, birth card, year card and love compatibility gained the same print and Markdown actions plus a Pro Pack link to `/pro`. Calculations stay on the page. Not deployed.
+
 # Two of Cups base and feelings references — 2026-11-09
 
 All eight base references distinguish the visible illustration, Waite's historical readings and the publisher booklet's reversed reading. An original book-swap example links to each orientation. The eight feelings pages use a separate conversation example, three short answers and a link to the general relationship guide. Both routes record AI-assisted source checks, with independent and native-language reviews pending.

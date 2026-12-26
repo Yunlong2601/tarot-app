@@ -345,7 +345,10 @@
   "h1": "塔罗牌含义",
   "lead": "查找全部78张莱德-韦特-史密斯塔罗牌：搜索牌名、选择正逆位，理解图像与关键词，再结合问题和牌阵位置解读。",
   "suitsNav": "按牌组查看",
-  "cardCount": {"one": "{n} 张牌", "other": "{n} 张牌"},
+  "cardCount": {
+   "one": "{n} 张牌",
+   "other": "{n} 张牌"
+  },
   "arcanaGuide": "大、小阿卡纳有什么区别？"
  },
  "card": {
@@ -607,6 +610,10 @@
    "cards": {
     "title": "塔罗牌含义",
     "text": "全部78张牌的正位和逆位含义。"
+   },
+   "i-ching": {
+    "title": "易经卦象",
+    "text": "用三枚硬币掷出六爻，查看本卦、动爻、变卦和互卦。"
    }
   }
  },
@@ -985,5 +992,59 @@
     "text": "ShenTarot 仅供娱乐和自我反思。解读帮助你理清问题，并非预言，也不构成专业建议。"
    }
   ]
+ },
+ "iching": {
+  "title": "易经卦象反思：三钱起卦 · ShenTarot",
+  "description": "在浏览器中用三钱法起易经卦。查看本卦、动爻、变卦和互卦，然后打印或导出你的笔记。",
+  "crumb": "易经",
+  "h1": "易经卦象反思",
+  "lead": "先想好一个问题，再从下往上为每一爻掷三枚硬币。起卦只在本页完成。",
+  "disclaimer": "仅供娱乐与自我反思，并非预测。这不是医疗、法律、财务或其他专业建议。",
+  "question": "你的问题",
+  "questionHint": "可选。你想反思什么？",
+  "throw": "掷下一爻",
+  "castAll": "一次掷出六爻",
+  "reset": "重新开始",
+  "line": "第{n}爻",
+  "coins": "三枚硬币",
+  "primary": "本卦",
+  "changing": "动爻",
+  "relating": "变卦",
+  "nuclear": "互卦",
+  "none": "无",
+  "oldYang": "老阳（动爻）",
+  "oldYin": "老阴（动爻）",
+  "youngYang": "少阳",
+  "youngYin": "少阴",
+  "needQuestion": "没有问题也可以起卦。",
+  "how": "每一爻是三枚硬币的总和：阴面计2，阳面计3。总数为6或9的是动爻。本卦是当前掷出的卦。动爻阴阳互换后得到变卦。互卦取二、三、四爻为下卦，三、四、五爻为上卦。",
+  "howCoins": "可以一次掷一爻，也可以一次掷出六爻。带标记的是动爻。",
+  "sheetTitle": "易经反思记录"
+ },
+ "reflect": {
+  "print": "打印／另存PDF",
+  "exportMd": "导出 Markdown",
+  "notes": "反思笔记",
+  "notesHint": "写下你注意到的内容。笔记只留在这个浏览器标签页。",
+  "exported": "已保存 Markdown 文件",
+  "proEyebrow": "Pro Pack",
+  "proTitle": "把反思练习继续做下去",
+  "proText": "免费工具仍然免费。Pro Pack 页面介绍应用中的 ShenTarot Premium：更多牌阵、追问和日记。",
+  "proCta": "查看 Pro Pack"
+ },
+ "pro": {
+  "title": "ShenTarot Pro Pack · 应用内 Premium",
+  "description": "ShenTarot 应用中 Premium 包含的内容，以及目前的方案价格。网站工具仍然免费。",
+  "crumb": "Pro Pack",
+  "eyebrow": "应用 Premium",
+  "h1": "Pro Pack",
+  "lead": "本站工具保持免费，并在浏览器中运行。Premium 是 ShenTarot 应用内的付费方案。",
+  "includes": "Premium 包含什么",
+  "item1": "全部14种牌阵、追问和一张补充牌。",
+  "item2": "日记笔记、回顾，以及每天最多50次解读。",
+  "item3": "扫牌、每日一牌、牌库和课程仍然免费。",
+  "prices": "方案：每月 US$6.99、三个月 US$14.99，或每年 US$39.99。新订阅用户可能看到首月 US$1.99 的优惠。当地价格由 App Store 和 Google Play 设定。",
+  "soon": "商店下载链接尚未公开。本页不收款。",
+  "back": "返回免费工具"
  }
 }

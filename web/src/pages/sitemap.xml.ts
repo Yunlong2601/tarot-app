@@ -37,6 +37,8 @@ export const GET: APIRoute = () => {
     "tools/which-card-are-you",
     "tools/weekly-draw",
     "tools/reading-sheet",
+    "tools/i-ching",
+    "pro",
     "topics",
     ...TOPICS.map((t) => `topics/${t.slug}`),
     "questions",

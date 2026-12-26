@@ -10,7 +10,7 @@ const L = i18n(lang);
 const { t, url: u } = L;
 
 const GROUPS = [
-  { id: "readings", hrefs: ["tools/yes-no", "tools/daily-card", "spreads", "tools/weekly-draw", "tools/random-card", "tools/combinations", "tools/elements"] },
+  { id: "readings", hrefs: ["tools/yes-no", "tools/daily-card", "spreads", "tools/weekly-draw", "tools/random-card", "tools/combinations", "tools/elements", "tools/i-ching"] },
   { id: "birthday", hrefs: ["tools/birth-card", "tools/year-card", "tools/love-compatibility", "tools/zodiac-tarot", "tools/life-path"] },
   { id: "fun", hrefs: ["tools/which-card-are-you", "cards", "tools/reading-sheet"] },
 ];
@@ -29,6 +29,7 @@ const ART: Record<string, string[]> = {
   "tools/which-card-are-you": ["cups_queen", "wands_knight", "pentacles_king"],
   "tools/weekly-draw": ["wands_eight", "pentacles_three", "cups_six"],
   "tools/reading-sheet": ["swords_page", "major_02_high_priestess", "pentacles_eight"],
+  "tools/i-ching": ["major_11_justice", "major_01_magician", "major_20_judgement"],
   cards: ["major_00_fool", "major_01_magician", "major_02_high_priestess"],
 };
 const key = (href: string) => href.replace("tools/", "");
