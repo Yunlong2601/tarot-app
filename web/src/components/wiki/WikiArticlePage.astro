@@ -1,0 +1,122 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProCta from "../ProCta.astro";
+import WikiDisclaimer from "./WikiDisclaimer.astro";
+import WikiToolCta from "./WikiToolCta.astro";
+import { i18n } from "../../i18n/index.ts";
+import { SHENETIC, SHENETIC_PROFILE } from "../../lib/site-entities.ts";
+import {
+  localeCopy,
+  practiceById,
+  practiceCopy,
+  relatedArticles,
+  wikiCopy,
+  wikiHref,
+  wikiPath,
+} from "../../data/wiki/index.ts";
+import type { WikiArticle, WikiLang } from "../../data/wiki/types.ts";
+import "../../styles/wiki.css";
+import "../../styles/funnel.css";
+
+const { lang, article } = Astro.props as { lang: WikiLang; article: WikiArticle };
+const C = wikiCopy(lang);
+const L = i18n(lang);
+const local = localeCopy(article, lang);
+const practice = practiceById(article.practice);
+const practiceLocal = practiceCopy(practice, lang);
+const path = wikiPath(lang, `${article.practice}/${article.slug}`);
+const page = new URL(L.url(path), Astro.site).href;
+const related = relatedArticles(article);
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: local.title,
+    description: local.summary,
+    inLanguage: lang === "zh-hans" ? "zh-Hans" : "en",
+    url: page,
+    mainEntityOfPage: page,
+    author: SHENETIC,
+    publisher: SHENETIC_PROFILE,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: lang === "zh-hans" ? "zh-Hans" : "en",
+    mainEntity: local.faq.map(([q, a]) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  },
+];
+---
+<Base
+  title={`${local.title} · ${C.wiki} · ShenTarot`}
+  description={`${local.summary} ${C.entertainment}`}
+  path={path}
+  crumbs={[[C.wiki, wikiPath(lang)], [practiceLocal.name, wikiPath(lang, article.practice)], [local.title, path]]}
+  jsonLd={jsonLd}
+  lang={lang}
+  hreflangLocales={["en", "zh-hans"]}
+>
+  <article class="wiki-article">
+    <nav class="wiki-crumbs" aria-label="Breadcrumb">
+      <a href={wikiHref(lang)}>{C.wiki}</a>
+      <span aria-hidden="true"> › </span>
+      <a href={wikiHref(lang, article.practice)}>{practiceLocal.name}</a>
+      <span aria-hidden="true"> › </span>
+      <span>{local.title}</span>
+    </nav>
+    <header class="page-head">
+      <p class="eyebrow">{practiceLocal.name}</p>
+      <h1>{local.title}</h1>
+      <p class="lead">{local.summary}</p>
+      <WikiDisclaimer lang={lang} />
+      <p class="wiki-lang"><a href={wikiHref(lang === "en" ? "zh-hans" : "en", `${article.practice}/${article.slug}`)}>{C.otherLanguage}</a></p>
+    </header>
+    <section>
+      <h2>{C.overview}</h2>
+      {local.overview.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+    <section>
+      <h2>{C.meaning}</h2>
+      {local.meaning.map((paragraph) => <p>{paragraph}</p>)}
+    </section>
+    <section>
+      <h2>{C.prompts}</h2>
+      <ul>{local.prompts.map((prompt) => <li>{prompt}</li>)}</ul>
+    </section>
+    <section>
+      <h2>{C.faq}</h2>
+      {local.faq.map(([q, a]) => (
+        <div>
+          <h3>{q}</h3>
+          <p>{a}</p>
+        </div>
+      ))}
+    </section>
+    {related.length > 0 && (
+      <section>
+        <h2>{C.related}</h2>
+        <ul class="wiki-related">
+          {related.map((item) => (
+            <li><a href={wikiHref(lang, `${item.practice}/${item.slug}`)}>{localeCopy(item, lang).title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {article.seeAlso && article.seeAlso.length > 0 && (
+      <section>
+        <h2>{C.seeAlso}</h2>
+        <ul class="wiki-related">
+          {article.seeAlso.map((link) => (
+            <li><a href={L.url(link.href)}>{lang === "zh-hans" ? link.label.zh : link.label.en}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <WikiToolCta lang={lang} practice={article.practice} />
+    <ProCta lang={lang} />
+  </article>
+</Base>

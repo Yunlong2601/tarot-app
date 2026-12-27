@@ -1,0 +1,24 @@
+.wiki-disclaimer { margin: 1rem 0 0; padding: 0.85rem 1rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-2); color: var(--fg); }
+.wiki-crumbs { margin: 1.5rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.wiki-crumbs a { color: var(--gold); }
+.wiki-search { display: grid; gap: 0.85rem; margin: 1.5rem 0 2rem; }
+.wiki-search label { font-weight: 600; }
+.wiki-search input[type="search"] { font: inherit; width: 100%; max-width: 40rem; padding: 0.75rem 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-2); color: var(--fg); }
+.wiki-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.wiki-filters button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--bg-2); color: var(--fg); border-radius: 999px; padding: 0.35rem 0.8rem; }
+.wiki-filters button[aria-pressed="true"] { border-color: var(--gold); background: var(--surface-2); color: var(--gold-2); }
+.wiki-count { margin: 0; }
+.wiki-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.wiki-grid a.panel { display: block; text-decoration: none; color: inherit; height: 100%; }
+.wiki-grid h2, .wiki-grid h3 { font-size: 1.45rem; }
+.wiki-article { max-width: 46rem; }
+.wiki-article h2 { margin-top: 2rem; }
+.wiki-article ul { padding-left: 1.2rem; }
+.wiki-related { display: grid; gap: 0.6rem; padding: 0; list-style: none; }
+.wiki-related a { text-decoration: none; }
+.wiki-tool { margin-top: 2rem; }
+.wiki-lang { margin-top: 0.75rem; }
+.wiki-empty[hidden], .wiki-card[hidden] { display: none !important; }
+@media (max-width: 40rem) {
+  .wiki-search input[type="search"] { max-width: none; }
+}

@@ -1,0 +1,125 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProCta from "../ProCta.astro";
+import WikiDisclaimer from "./WikiDisclaimer.astro";
+import { i18n } from "../../i18n/index.ts";
+import { SHENETIC } from "../../lib/site-entities.ts";
+import {
+  PRACTICES,
+  WIKI_ARTICLES,
+  localeCopy,
+  practiceCopy,
+  wikiCopy,
+  wikiHref,
+  wikiPath,
+  wikiSearchDocs,
+} from "../../data/wiki/index.ts";
+import type { WikiLang } from "../../data/wiki/types.ts";
+import "../../styles/wiki.css";
+import "../../styles/funnel.css";
+
+const { lang } = Astro.props as { lang: WikiLang };
+const C = wikiCopy(lang);
+const L = i18n(lang);
+const path = wikiPath(lang);
+const docs = wikiSearchDocs(lang);
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: C.hubH1,
+    description: C.hubDescription,
+    inLanguage: lang === "zh-hans" ? "zh-Hans" : "en",
+    url: new URL(L.url(path), Astro.site).href,
+    publisher: SHENETIC,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: lang === "zh-hans" ? "zh-Hans" : "en",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: lang === "zh-hans" ? "这个百科是预测吗？" : "Is this wiki a prediction service?",
+        acceptedAnswer: { "@type": "Answer", text: C.disclaimer },
+      },
+      {
+        "@type": "Question",
+        name: lang === "zh-hans" ? "检索会把内容发到服务器吗？" : "Does wiki search send anything to a server?",
+        acceptedAnswer: { "@type": "Answer", text: C.searchHint },
+      },
+    ],
+  },
+];
+---
+<Base
+  title={C.hubTitle}
+  description={C.hubDescription}
+  path={path}
+  crumbs={[[C.wiki, path]]}
+  jsonLd={jsonLd}
+  lang={lang}
+  hreflangLocales={["en", "zh-hans"]}
+>
+  <header class="page-head">
+    <p class="eyebrow">{C.wiki}</p>
+    <h1>{C.hubH1}</h1>
+    <p class="lead">{C.hubLead}</p>
+    <WikiDisclaimer lang={lang} />
+    <p class="wiki-lang"><a href={wikiHref(lang === "en" ? "zh-hans" : "en")}>{C.otherLanguage}</a></p>
+  </header>
+
+  <section class="wiki-search" data-wiki-search>
+    <label for="wiki-query">{C.searchLabel}</label>
+    <input id="wiki-query" type="search" data-wiki-query placeholder={C.searchPlaceholder} autocomplete="off" />
+    <p class="muted">{C.searchHint}</p>
+    <div class="wiki-filters" role="group" aria-label={C.browse}>
+      <button type="button" data-wiki-filter="all" aria-pressed="true">{C.allPractices}</button>
+      {PRACTICES.map((practice) => (
+        <button type="button" data-wiki-filter={practice.id} aria-pressed="false">{practiceCopy(practice, lang).name}</button>
+      ))}
+    </div>
+    <p class="wiki-count muted" data-wiki-count data-template={C.results}>{C.results.replace("{n}", String(WIKI_ARTICLES.length))}</p>
+    <p class="wiki-empty" data-wiki-empty hidden>{C.noResults}</p>
+  </section>
+
+  <section class="section">
+    <h2>{C.browse}</h2>
+    <ul class="wiki-grid">
+      {PRACTICES.map((practice) => {
+        const copy = practiceCopy(practice, lang);
+        return (
+          <li>
+            <a class="panel" href={wikiHref(lang, practice.id)}>
+              <p class="count">{copy.native}</p>
+              <h3>{copy.name}</h3>
+              <p>{copy.summary}</p>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{C.articles}</h2>
+    <ul class="wiki-grid">
+      {docs.map((doc) => {
+        const article = WIKI_ARTICLES.find((item) => wikiHref(lang, `${item.practice}/${item.slug}`) === doc.href)!;
+        const local = localeCopy(article, lang);
+        const search = [doc.title, doc.titleAlt, doc.summary, doc.summaryAlt, ...doc.keywords].join(" ").toLowerCase();
+        return (
+          <li class="wiki-card" data-wiki-card data-practice={doc.practice} data-search={search}>
+            <a class="panel" href={doc.href}>
+              <p class="count">{practiceCopy(PRACTICES.find((item) => item.id === doc.practice)!, lang).name}</p>
+              <h2>{local.title}</h2>
+              <p>{local.summary}</p>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+  <ProCta lang={lang} />
+</Base>
+<script src="../../scripts/wiki-search.ts"></script>

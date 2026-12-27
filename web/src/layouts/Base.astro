@@ -36,10 +36,17 @@ interface Props {
   lang?: Locale;
   /** False for pages that exist in English only (legal pages, 404). */
   localized?: boolean;
+  /** When set, hreflang and language switching only pair these locales. */
+  hreflangLocales?: Locale[];
   /** Local research/prototype pages must stay out of search indexes. */
   noIndex?: boolean;
 }
-const { title, description, path, noCta = false, image = "og.png", crumbs = [], jsonLd = [], bare = false, lang = "en", localized = true, noIndex = false } = Astro.props;
+const { title, description, path, noCta = false, image = "og.png", crumbs = [], jsonLd = [], bare = false, lang = "en", localized = true, hreflangLocales, noIndex = false } = Astro.props;
+const altLocales = localized ? (hreflangLocales ?? [...LOCALES]) : [];
+const switchHref = (l: Locale) => {
+  if (!localized || (hreflangLocales && !hreflangLocales.includes(l))) return `${BASE}${prefix(l)}`.replace(/\/$/, "") || "/";
+  return here(l).replace(Astro.site!.origin, "");
+};
 const L = i18n(lang);
 const R = ritualCopy(lang);
 const I = L.interactions;
@@ -52,10 +59,13 @@ const nav = [
   [t("nav.spreads"), "spreads"],
   [L.learn.nav, "learn"],
   [F.nav, "blog"],
+  [lang === "zh-hans" ? "百科" : "Wiki", lang === "zh-hans" ? "wiki" : "wiki"],
   [L.workspace.astrology, "astrology"],
   [L.workspace.title, "read"],
   [t("nav.tools"), "tools"],
 ];
+const wikiHome = lang === "zh-hans" ? `${BASE}zh-hans/wiki` : `${BASE}wiki`;
+const navHref = (p: string) => (p === "wiki" ? wikiHome : u(p));
 const year = new Date().getFullYear();
 // The legal pages exist in English only, and say so in other languages.
 const legal = (key: string) => (lang === "en" ? t(key) : t("footer.inEnglish", { page: t(key) }));
@@ -89,8 +99,8 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    {localized && LOCALES.map((l) => <link rel="alternate" hreflang={LOCALE_INFO[l].tag} href={here(l)} />)}
-    {localized && <link rel="alternate" hreflang="x-default" href={here("en")} />}
+    {altLocales.map((l) => <link rel="alternate" hreflang={LOCALE_INFO[l].tag} href={here(l)} />)}
+    {altLocales.length > 0 && <link rel="alternate" hreflang="x-default" href={here("en")} />}
     <meta property="og:locale" content={LOCALE_INFO[lang].og} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -111,7 +121,7 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
       <div class="wrap header-inner">
         <a class="brand" href={u()} aria-label={t("base.home")}><Logo />ShenTarot</a>
         <nav class="desktop-nav" aria-label={t("base.mainNav")}>
-          {nav.slice(0,4).map(([name,p]) => <a href={u(p)} aria-current={path === p || path.startsWith(`${p}/`) ? "page" : undefined}>{name}</a>)}
+          {nav.slice(0,5).map(([name,p]) => <a href={navHref(p)} aria-current={path === p || path.startsWith(`${p}/`) ? "page" : undefined}>{name}</a>)}
           <details class="nav-more field-guide"><summary>{t("nav.tools")}</summary><div class="field-guide-panel">
             {toolGroups.map(([heading,links])=><section><h2>{heading}</h2>{links.map(([name,path,description])=><a href={u(path)} data-guide-preview={description}><strong>{name}</strong><small>{description}</small></a>)}</section>)}
             <aside class="guide-preview"><img src={`${base}ritual-card-back.svg`} alt="" width="88" height="151"/><p data-guide-caption>{I.menuLead}</p></aside>
@@ -122,12 +132,12 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
         <a class="header-search icon-button" href={u("search")} data-open-search aria-label={I.title}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a>
         <details class="lang-menu">
           <summary aria-label={`${LOCALE_INFO[lang].name} — ${t("base.language")}`}>{LOCALE_INFO[lang].name}</summary>
-          <ul>{LOCALES.map((l) => <li><a href={localized ? here(l).replace(Astro.site!.origin, "") : `${base}${prefix(l)}`.replace(/\/$/, "") || "/"} hreflang={LOCALE_INFO[l].tag} lang={LOCALE_INFO[l].tag} aria-current={l === lang ? "true" : undefined}>{LOCALE_INFO[l].name}</a></li>)}</ul>
+          <ul>{LOCALES.map((l) => <li><a href={switchHref(l)} hreflang={LOCALE_INFO[l].tag} lang={LOCALE_INFO[l].tag} aria-current={l === lang ? "true" : undefined}>{LOCALE_INFO[l].name}</a></li>)}</ul>
         </details>
         <a class="btn btn-gold btn-sm header-cta" href={path === "beta" ? "#choose-phone" : `${u()}#ritual`} aria-label={path === "beta" ? beta.choose : R.draw}><span class="cta-word">{path === "beta" ? beta.choose : R.draw}</span><span class="cta-symbol" aria-hidden="true">✦</span></a>
         <details class="mobile-menu mobile-fallback"><summary>{R.menu}<svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label={t("base.mainNav")}>
-          <a href={path === "beta" ? "#choose-phone" : `${u()}#ritual`}>{path === "beta" ? beta.choose : R.draw}</a>{nav.map(([name,p])=><a href={u(p)}>{name}</a>)}<a href={u("beta")}>{beta.nav}</a>
-          <div class="fallback-languages">{LOCALES.map(l=><a href={localized?here(l).replace(Astro.site!.origin,""):`${base}${prefix(l)}`.replace(/\/$/, "") || "/"} lang={LOCALE_INFO[l].tag}>{LOCALE_INFO[l].name}</a>)}</div>
+          <a href={path === "beta" ? "#choose-phone" : `${u()}#ritual`}>{path === "beta" ? beta.choose : R.draw}</a>{nav.map(([name,p])=><a href={navHref(p)}>{name}</a>)}<a href={u("beta")}>{beta.nav}</a>
+          <div class="fallback-languages">{LOCALES.map(l=><a href={switchHref(l)} lang={LOCALE_INFO[l].tag}>{LOCALE_INFO[l].name}</a>)}</div>
         </nav></details>
         <button type="button" class="mobile-menu-trigger" data-open-mobile hidden aria-haspopup="dialog">{R.menu}<svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div>
@@ -135,8 +145,8 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
     <TarotSearch L={L}/>
     <dialog id="mobile-navigation" class="ritual-dialog mobile-nav-dialog" aria-labelledby="mobile-nav-title">
       <div class="dialog-heading"><h2 id="mobile-nav-title">{R.menu}</h2><button type="button" class="icon-button" data-dialog-close aria-label={I.close}>×</button></div>
-      <nav aria-label={t("base.mainNav")}><a class="btn btn-gold" href={path === "beta" ? "#choose-phone" : `${u()}#ritual`}>{path === "beta" ? beta.choose : R.draw} ↗</a>{nav.map(([name,p])=><a href={u(p)}>{name}<span aria-hidden="true">↗</span></a>)}<a href={u("beta")}>{beta.nav}<span aria-hidden="true">↗</span></a></nav>
-      <section class="mobile-languages"><h3>{t("base.language")}</h3>{LOCALES.map(l=><a href={localized?here(l).replace(Astro.site!.origin,""):`${base}${prefix(l)}`.replace(/\/$/, "") || "/"} lang={LOCALE_INFO[l].tag} hreflang={LOCALE_INFO[l].tag} aria-current={l===lang?"true":undefined}>{LOCALE_INFO[l].name}</a>)}</section>
+      <nav aria-label={t("base.mainNav")}><a class="btn btn-gold" href={path === "beta" ? "#choose-phone" : `${u()}#ritual`}>{path === "beta" ? beta.choose : R.draw} ↗</a>{nav.map(([name,p])=><a href={navHref(p)}>{name}<span aria-hidden="true">↗</span></a>)}<a href={u("beta")}>{beta.nav}<span aria-hidden="true">↗</span></a></nav>
+      <section class="mobile-languages"><h3>{t("base.language")}</h3>{LOCALES.map(l=><a href={switchHref(l)} lang={LOCALE_INFO[l].tag} hreflang={LOCALE_INFO[l].tag} aria-current={l===lang?"true":undefined}>{LOCALE_INFO[l].name}</a>)}</section>
     </dialog>
     <main id="main">
       {bare ? <slot /> : <div class="wrap"><slot /></div>}
@@ -169,6 +179,7 @@ const ld = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c");
               <li><a href={u("spreads")}>{t("footer.spreads")}</a></li>
               <li><a href={u("learn")}>{L.learn.footer}</a></li>
               <li><a href={u("blog")}>{F.footerBlog}</a></li>
+              <li><a href={lang === "zh-hans" ? `${BASE}zh-hans/wiki` : `${BASE}wiki`}>{lang === "zh-hans" ? "百科" : "Wiki"}</a></li>
               <li><a href={u("pro")}>{F.footerPro}</a></li>
               <li><a href={u("tools/yes-no")}>{t("footer.yesNo")}</a></li>
               <li><a href={u("tools/daily-card")}>{t("footer.daily")}</a></li>

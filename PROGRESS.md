@@ -1,3 +1,7 @@
+# Metaphysics wiki — 2026-12-27
+
+Added a static English and Simplified Chinese wiki at `/wiki` and `/zh-hans/wiki`, with client-side search, seven practice pillars, article pages, tool CTAs and the shared Pro Pack card. Not deployed.
+
 # BaZi and Zi Wei browser tools — 2026-12-26
 
 Added client-side `/tools/bazi` and `/tools/ziwei` pages, with Simplified Chinese routes, a daily lunar almanac, Markdown export, print/PDF, and a link to the Pro Pack. Calculations stay in the browser. Not deployed.

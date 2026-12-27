@@ -1,0 +1,12 @@
+---
+import WikiPracticePage from "../../../../components/wiki/WikiPracticePage.astro";
+import { PRACTICES, isPracticeId } from "../../../../data/wiki/index.ts";
+
+export function getStaticPaths() {
+  return PRACTICES.map((practice) => ({ params: { practice: practice.id }, props: { practice: practice.id } }));
+}
+
+const { practice } = Astro.props;
+if (!isPracticeId(practice)) throw new Error(`Unknown wiki practice ${practice}`);
+---
+<WikiPracticePage lang="zh-hans" practice={practice} />

@@ -1,0 +1,8 @@
+---
+import { wikiCopy } from "../../data/wiki/copy.ts";
+import type { WikiLang } from "../../data/wiki/types.ts";
+
+const { lang } = Astro.props as { lang: WikiLang };
+const C = wikiCopy(lang);
+---
+<p class="wiki-disclaimer" role="note">{C.disclaimer}</p>
