@@ -44,6 +44,7 @@ export const GET: APIRoute = async () => {
     "tools/reading-sheet",
     "tools/bazi",
     "tools/ziwei",
+    "tools/natal-chart",
     "topics",
     ...TOPICS.map((t) => `topics/${t.slug}`),
     "questions",

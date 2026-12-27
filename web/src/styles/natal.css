@@ -1,0 +1,51 @@
+.natal-banner {
+  margin: 0 auto 1.5rem;
+  max-width: 46rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: rgba(182, 154, 96, 0.12);
+  color: var(--fg);
+  text-align: center;
+}
+.natal-banner strong { color: var(--gold-2); }
+.natal-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0 0 1.2rem; }
+.natal-tabs button[aria-selected="true"] { background: var(--gold); color: #1b1408; border-color: var(--gold); }
+.natal-form { max-width: 52rem; margin: 0 auto 1rem; }
+.natal-form .natal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.85rem 1rem;
+  width: 100%;
+}
+.natal-form label { display: grid; gap: 0.35rem; font-size: 0.85rem; color: var(--muted); text-align: left; }
+.natal-form input, .natal-form select { width: 100%; }
+.natal-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; width: 100%; margin-top: 1rem; }
+.natal-note { margin-top: 0.8rem; }
+.meta-kicker { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.natal-wheel-wrap { display: grid; place-items: center; margin: 1.2rem 0; }
+.natal-wheel { width: min(100%, 36rem); height: auto; }
+.big3-grid, .synastry-forms { display: grid; gap: 0.85rem; }
+.big3-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.2rem 0; }
+.big3-card, .natal-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  padding: 1rem 1.05rem;
+}
+.big3-card p.sign { font: 600 1.7rem/1.1 var(--display); margin: 0.2rem 0; }
+.natal-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.natal-table th, .natal-table td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); }
+.natal-table th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+.natal-prompts { margin: 0; padding-left: 1.15rem; }
+.natal-prompts li { margin: 0.35rem 0; }
+.synastry-forms { grid-template-columns: 1fr 1fr; }
+@media (max-width: 800px) {
+  .big3-grid, .synastry-forms { grid-template-columns: 1fr; }
+  .natal-table { font-size: 0.88rem; }
+}
+@media print {
+  .natal-form, .natal-tabs, .natal-actions, .pro-cta, .no-print { display: none !important; }
+  .natal-wheel { width: 100%; max-width: 32rem; }
+  .big3-card, .natal-card { break-inside: avoid; background: #fff; }
+}

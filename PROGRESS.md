@@ -1,3 +1,7 @@
+# Western natal chart and synastry — 2026-12-27
+
+Added a client-side `/tools/natal-chart` page, with a Simplified Chinese route, Tropical/Sidereal toggle, city or manual coordinates, SVG wheel, synastry comparison, Markdown export, print/PDF, and a link to the Pro Pack. Calculations stay in the browser. Not deployed.
+
 # BaZi and Zi Wei browser tools — 2026-12-26
 
 Added client-side `/tools/bazi` and `/tools/ziwei` pages, with Simplified Chinese routes, a daily lunar almanac, Markdown export, print/PDF, and a link to the Pro Pack. Calculations stay in the browser. Not deployed.
