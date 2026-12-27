@@ -87,6 +87,7 @@ export function llmsTxt() {
     ...TOOLS.map((k) => `- [${t(`tools.list.${k}.title`)}](${link(`tools/${k}`)}): ${t(`tools.list.${k}.text`)}`),
     `- [BaZi and lunar almanac](${link("tools/bazi")}): Four Pillars, Five Elements, Ten Gods, Nayin and today's lunar almanac. Entertainment and self-reflection only.`,
     `- [Zi Wei Dou Shu chart](${link("tools/ziwei")}): 12-palace astrolabe with major stars, brightness and reflection prompts. Entertainment and self-reflection only.`,
+    `- [Human Design chart](${link("tools/human-design")}): BodyGraph with Type, Strategy, Authority, Profile, defined centers and channels. Entertainment and self-reflection only.`,
     "",
     "## Optional",
     "",

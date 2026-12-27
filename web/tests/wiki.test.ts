@@ -71,7 +71,7 @@ describe("wiki catalog", () => {
     assert.equal(tools.bazi, "tools/bazi");
     assert.equal(tools.ziwei, "tools/ziwei");
     assert.equal(tools.numerology, "tools/life-path");
-    assert.equal(tools["human-design"], "tools");
+    assert.equal(tools["human-design"], "tools/human-design");
     assert.equal(tools["i-ching"], "tools/i-ching");
   });
 });

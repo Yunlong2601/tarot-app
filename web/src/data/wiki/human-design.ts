@@ -1,6 +1,6 @@
 import { article, type WikiArticle } from "./types.ts";
 
-const tools = { href: "tools", label: { en: "Free tools hub", zh: "免费工具总览" } };
+const tools = { href: "tools/human-design", label: { en: "Human Design calculator", zh: "人类图排盘" } };
 
 function hd(
   slug: string,
@@ -46,8 +46,8 @@ export const HUMAN_DESIGN_ARTICLES: WikiArticle[] = [
     "Generator", "生产者",
     "Generators are the Human Design type built around Sacral response: sustainable energy that waits to answer life.",
     "生产者是人类图中以荐骨回应为核心的类型：可持续的能量，等待回应生活。",
-    ["In Human Design, Generators are described as the type with a defined Sacral centre and no motor to the Throat. Their strategy is often summarised as “wait to respond”.", "This site does not yet calculate a bodygraph. Use the type as a question about energy: do you work best when something real is in front of you to answer?"],
-    ["在人类图中，生产者被描述为荐骨有定义、且没有马达到喉咙的类型。他们的策略常被概括为“等待回应”。", "本站尚未计算身体图。把类型当作关于能量的问题：当眼前有真实事物可回应时，你是否工作得最好？"],
+    ["In Human Design, Generators are described as the type with a defined Sacral centre and no motor to the Throat. Their strategy is often summarised as “wait to respond”.", "The free Human Design calculator on this site can draw a bodygraph in the browser. Use the type as a question about energy: do you work best when something real is in front of you to answer?"],
+    ["在人类图中，生产者被描述为荐骨有定义、且没有马达到喉咙的类型。他们的策略常被概括为“等待回应”。", "本站免费人类图工具可在浏览器中排出身体图。把类型当作关于能量的问题：当眼前有真实事物可回应时，你是否工作得最好？"],
     ["The gift of the Generator theme is endurance and satisfaction when the work is a true yes. The strain is frustration when energy is spent on a mere initiation that never lights the Sacral.", "Satisfaction here is a reflection word, not a promise of success."],
     ["生产者主题的长处是：当工作是真正的“是”时，有耐力与满足。张力是：能量花在从未点亮荐骨的单纯发起上时，会出现挫败。", "这里的满足是反思用语，不是成功承诺。"],
     ["What in front of you is asking for a bodily yes or no?", "Where are you initiating from the mind instead of responding?", "What work leaves you satisfied rather than merely busy?"],

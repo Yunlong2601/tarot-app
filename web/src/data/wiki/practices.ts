@@ -67,18 +67,18 @@ export const PRACTICES: WikiPractice[] = [
   },
   {
     id: "human-design",
-    toolPath: "tools",
+    toolPath: "tools/human-design",
     en: {
       name: "Human Design",
       native: "人类图",
       summary: "Five energy types, inner authorities and nine centers, framed as experiments in how you decide and spend energy.",
-      lead: "Human Design combines several older systems into a bodygraph. A dedicated calculator is not on the site yet, so these notes point to the tools hub.",
+      lead: "Human Design combines several older systems into a bodygraph. Use the free calculator to see type, authority and centers, then read these notes as reflection prompts.",
     },
     zh: {
       name: "人类图",
       native: "人类图",
       summary: "五种能量类型、内在权威与九大中心，用来观察你如何决定与使用精力。",
-      lead: "人类图把几套旧系统合成一张身体图。本站尚未提供专用排盘，因此笔记会链到工具总览。",
+      lead: "人类图把几套旧系统合成一张身体图。可用免费排盘查看类型、权威与中心，再把这些笔记当作反思提问。",
     },
   },
   {
