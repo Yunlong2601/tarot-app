@@ -42,6 +42,7 @@ export const GET: APIRoute = async () => {
     "tools/which-card-are-you",
     "tools/weekly-draw",
     "tools/reading-sheet",
+    "tools/i-ching",
     "tools/bazi",
     "tools/ziwei",
     "topics",

@@ -347,7 +347,10 @@
   "h1": "Bedeutung der Tarotkarten",
   "lead": "Alle 78 Karten des Rider-Waite-Smith-Decks, aufrecht und umgekehrt, mit dem, was jede Karte zeigt und warum.",
   "suitsNav": "Kartengruppe",
-  "cardCount": {"one": "{n} Karte", "other": "{n} Karten"},
+  "cardCount": {
+   "one": "{n} Karte",
+   "other": "{n} Karten"
+  },
   "arcanaGuide": "Wie sich die beiden Gruppen unterscheiden"
  },
  "card": {
@@ -609,6 +612,10 @@
    "cards": {
     "title": "Kartenbedeutungen",
     "text": "Alle 78 Karten, aufrecht und umgekehrt."
+   },
+   "i-ching": {
+    "title": "I-Ging-Hexagramme",
+    "text": "Wirf sechs Linien mit drei Münzen und lies das Grundhexagramm, wandelnde Linien, das Zielhexagramm und das Kernhexagramm."
    }
   }
  },
@@ -987,5 +994,59 @@
     "text": "ShenTarot dient der Unterhaltung und Selbstreflexion. Deutungen helfen dir, eine Frage zu durchdenken; sie sind keine Vorhersagen und keine professionelle Beratung."
    }
   ]
+ },
+ "iching": {
+  "title": "I-Ging-Hexagramm zur Reflexion · ShenTarot",
+  "description": "Cast an I Ching hexagram in your browser with the three-coin method. See the primary hexagram, changing lines, relating hexagram and nuclear hexagram, then print or export your notes.",
+  "crumb": "I Ging",
+  "h1": "I-Ging-Reflexion",
+  "lead": "Hold a question, then throw three coins for each of the six lines, from the bottom up. The cast stays on this page.",
+  "disclaimer": "For entertainment and self-reflection, not predictions. This is not medical, legal, financial or other professional advice.",
+  "question": "Your question",
+  "questionHint": "Optional. What do you want to reflect on?",
+  "throw": "Throw the next line",
+  "castAll": "Cast all 6 lines",
+  "reset": "Start again",
+  "line": "Line {n}",
+  "coins": "Three coins",
+  "primary": "Primary hexagram",
+  "changing": "Changing lines",
+  "relating": "Relating hexagram",
+  "nuclear": "Nuclear hexagram",
+  "none": "None",
+  "oldYang": "Old yang (changing)",
+  "oldYin": "Old yin (changing)",
+  "youngYang": "Young yang",
+  "youngYin": "Young yin",
+  "needQuestion": "You can cast without a question.",
+  "how": "Each line is the sum of three coins: yin faces count as 2 and yang faces as 3. Totals of 6 and 9 are changing lines. The primary hexagram is the cast as it stands. Changing lines flip to make the relating hexagram. The nuclear hexagram uses lines 2, 3 and 4 below and 3, 4 and 5 above.",
+  "howCoins": "Throw one line at a time, or cast all six at once. A marked line is a changing line.",
+  "sheetTitle": "I Ching reflection sheet"
+ },
+ "reflect": {
+  "print": "Drucken / PDF speichern",
+  "exportMd": "Markdown exportieren",
+  "notes": "Reflexionsnotizen",
+  "notesHint": "Write what you notice. Notes stay in this browser tab.",
+  "exported": "Markdown file saved",
+  "proEyebrow": "Pro Pack",
+  "proTitle": "Keep a longer reflection practice",
+  "proText": "The free tools stay free. The Pro Pack page describes ShenTarot Premium in the app: more spreads, follow-up questions and a journal.",
+  "proCta": "Pro Pack ansehen"
+ },
+ "pro": {
+  "title": "ShenTarot Pro Pack · Premium in the app",
+  "description": "What ShenTarot Premium includes in the iPhone and Android app, with the current plan prices. The website tools stay free.",
+  "crumb": "Pro Pack",
+  "eyebrow": "App Premium",
+  "h1": "Pro Pack",
+  "lead": "The website tools on this site stay free and run in your browser. Premium is the paid plan inside the ShenTarot app.",
+  "includes": "What Premium includes",
+  "item1": "All 14 spreads, follow-up questions and a clarifier card.",
+  "item2": "Journal notes, look back, and up to 50 readings a day.",
+  "item3": "Scanning, Card of the Day, the library and lessons stay free.",
+  "prices": "Plans: US$6.99 a month, US$14.99 for 3 months, or US$39.99 a year. New subscribers may see an intro offer of US$1.99 for the first month. Local prices are set by the App Store and Google Play.",
+  "soon": "Store download links are not public yet. This page does not take payment.",
+  "back": "Zurück zu den Tools"
  }
 }
