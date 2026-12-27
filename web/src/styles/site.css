@@ -550,3 +550,27 @@ option { background:var(--bg-2); color:var(--fg); }
 .connection-guide h3 { font-size:1.05rem; line-height:1.5; overflow-wrap:anywhere; }
 /* Long translated titles must wrap within phone-sized reference pages. */
 .page-head h1 { overflow-wrap:anywhere; hyphens:auto; }
+
+/* I Ching and reflection sheets */
+.iching-panel { max-width: 44rem; }
+.iching-lines { list-style: none; padding: 0; margin: 1.4rem auto; max-width: 28rem; display: grid; gap: 0.45rem; }
+.iching-lines li { display: flex; align-items: center; gap: 0.8rem; padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.iching-lines li.changing { border-color: var(--gold); }
+.hexagram-svg { color: var(--fg); display: block; }
+.iching-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.iching-hex { text-align: center; }
+.iching-hex .hexagram-svg { margin: 0 auto 0.8rem; }
+.iching-hex h2 { font-size: 1.45rem; }
+.reflect-kit { max-width: 40rem; margin: 1.5rem auto 0; }
+.reflect-notes { display: grid; gap: 0.4rem; text-align: left; color: var(--muted); font-size: 0.9rem; }
+.reflect-notes textarea { width: 100%; min-height: 7rem; font: inherit; color: var(--fg); background: var(--bg-2); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0.8rem 0.9rem; resize: vertical; }
+.pro-cta { margin-top: 1.4rem; text-align: center; }
+.print-sheet { display: none; }
+@media (max-width: 800px) { .iching-board { grid-template-columns: 1fr; } }
+@media print {
+  body:has([data-iching]), body:has([data-life]), body:has([data-year]), body:has([data-compat]), body:has([data-birth-calculator]) { background: #fff !important; color: #000 !important; }
+  .print-sheet { display: block; color: #000; }
+  .iching-board, .results .result-card, .results .panel, .reflect-notes { break-inside: avoid; }
+  .reflect-notes textarea { border-color: #999; color: #000; background: #fff; }
+  .iching-hex, .iching-hex * { color: #000 !important; }
+}

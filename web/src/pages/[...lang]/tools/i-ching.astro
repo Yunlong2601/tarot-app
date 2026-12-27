@@ -1,0 +1,210 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { i18n, langPaths, type Locale } from "../../../i18n/index.ts";
+import { HEXAGRAMS } from "../../../lib/i-ching-hexagrams.ts";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const L = i18n(lang);
+const { t, url: u } = L;
+const zh = lang === "zh-hans" || lang === "zh-hant";
+const hexText = HEXAGRAMS.map((h) => ({
+  n: h.n,
+  name: zh ? h.zh : h.en,
+  alt: zh ? `${h.en} · ${h.pinyin}` : `${h.zh} · ${h.pinyin}`,
+  guide: zh ? h.zhGuide : h.enGuide,
+}));
+const config = JSON.stringify({
+  lang,
+  hex: hexText,
+  t: {
+    question: t("iching.question"),
+    throw: t("iching.throw"),
+    castAll: t("iching.castAll"),
+    reset: t("iching.reset"),
+    line: t("iching.line"),
+    coins: t("iching.coins"),
+    primary: t("iching.primary"),
+    changing: t("iching.changing"),
+    relating: t("iching.relating"),
+    nuclear: t("iching.nuclear"),
+    none: t("iching.none"),
+    oldYang: t("iching.oldYang"),
+    oldYin: t("iching.oldYin"),
+    youngYang: t("iching.youngYang"),
+    youngYin: t("iching.youngYin"),
+    needQuestion: t("iching.needQuestion"),
+    disclaimer: t("iching.disclaimer"),
+    print: t("reflect.print"),
+    exportMd: t("reflect.exportMd"),
+    notes: t("reflect.notes"),
+    notesHint: t("reflect.notesHint"),
+    exported: t("reflect.exported"),
+    proEyebrow: t("reflect.proEyebrow"),
+    proTitle: t("reflect.proTitle"),
+    proText: t("reflect.proText"),
+    proCta: t("reflect.proCta"),
+    sheetTitle: t("iching.sheetTitle"),
+  },
+  proHref: u("pro"),
+});
+---
+<Base
+  title={t("iching.title")}
+  description={t("iching.description")}
+  path="tools/i-ching"
+  crumbs={[[t("toolsCrumb"), "tools"], [t("iching.crumb"), "tools/i-ching"]]}
+  lang={lang}
+>
+  <header class="page-head center no-print">
+    <p class="eyebrow">{t("freeTool")}</p>
+    <h1>{t("iching.h1")}</h1>
+    <p class="lead">{t("iching.lead")}</p>
+    <p class="muted">{t("iching.disclaimer")}</p>
+  </header>
+  <div data-iching>
+    <script type="application/json" data-config set:html={config.replace(/</g, "\\u003c")} />
+    <div class="panel tool-panel iching-panel no-print">
+      <label class="grow">{t("iching.question")}
+        <input type="text" data-question maxlength="180" placeholder={t("iching.questionHint")} />
+      </label>
+      <button class="btn btn-gold" type="button" data-throw>{t("iching.throw")}</button>
+      <button class="btn btn-ghost" type="button" data-all>{t("iching.castAll")}</button>
+      <button class="btn btn-ghost" type="button" data-reset>{t("iching.reset")}</button>
+    </div>
+    <ol class="iching-lines no-print" data-lines aria-live="polite"></ol>
+    <div class="results" data-out></div>
+  </div>
+  <section class="section no-print" style="padding-bottom:0">
+    <h2>{t("howItWorks")}</h2>
+    <p>{t("iching.how")}</p>
+    <p class="muted">{t("iching.howCoins")}</p>
+  </section>
+</Base>
+
+<script>
+  import { hexagramSvg, interpretCast, lineSvg, tossLine, type LineValue } from "../../../lib/i-ching.ts";
+  import { el, readConfig } from "../../../lib/cardView.ts";
+  import { fill } from "../../../i18n/fill.ts";
+  import { reflectionActions, sheetMarkdown } from "../../../lib/reflect-export.ts";
+
+  type Hex = { n: number; name: string; alt: string; guide: string };
+  type Cfg = { lang: string; hex: Hex[]; t: Record<string, string>; proHref: string };
+
+  const kind = (v: LineValue, t: Record<string, string>) =>
+    v === 9 ? t.oldYang : v === 6 ? t.oldYin : v === 7 ? t.youngYang : t.youngYin;
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-iching]")) {
+    const cfg = readConfig<Cfg>(root);
+    const T = cfg.t;
+    const out = root.querySelector<HTMLElement>("[data-out]")!;
+    const list = root.querySelector<HTMLOListElement>("[data-lines]")!;
+    const question = root.querySelector<HTMLInputElement>("[data-question]")!;
+    const values: LineValue[] = [];
+    const hex = (n: number) => cfg.hex[n - 1]!;
+
+    const drawLines = () => {
+      list.replaceChildren(
+        ...[6, 5, 4, 3, 2, 1].map((pos) => {
+          const li = document.createElement("li");
+          const v = values[pos - 1];
+          if (v) {
+            li.innerHTML = lineSvg(v === 7 || v === 9, v === 6 || v === 9);
+            li.append(el("span", "", `${fill(T.line!, { n: pos })} · ${kind(v, T)}`));
+          } else {
+            li.append(el("span", "muted", fill(T.line!, { n: pos })));
+          }
+          if (v === 6 || v === 9) li.classList.add("changing");
+          return li;
+        }),
+      );
+    };
+
+    const render = () => {
+      drawLines();
+      if (values.length < 6) {
+        out.replaceChildren();
+        return;
+      }
+      const cast = interpretCast(values);
+      const primary = hex(cast.primary.number);
+      const relating = hex(cast.relating.number);
+      const nuclear = hex(cast.nuclear.number);
+      const changing = cast.changing.length ? cast.changing.join(", ") : T.none!;
+      const board = el("div", "iching-board");
+      const card = (label: string, n: number, bits: string, marks: number[]) => {
+        const box = el("article", "panel iching-hex");
+        box.innerHTML = hexagramSvg(bits, marks, `${label}: ${hex(n).name}`);
+        box.append(el("p", "eyebrow", label), el("h2", "", `${n}. ${hex(n).name}`), el("p", "muted", hex(n).alt), el("p", "", hex(n).guide));
+        return box;
+      };
+      board.append(
+        card(T.primary!, primary.n, cast.primary.bits, cast.changing),
+        card(T.relating!, relating.n, cast.relating.bits, []),
+        card(T.nuclear!, nuclear.n, cast.nuclear.bits, []),
+      );
+      const meta = el("p", "center", `${T.changing}: ${changing}`);
+      const kit = reflectionActions({
+        copy: {
+          print: T.print!,
+          exportMd: T.exportMd!,
+          notes: T.notes!,
+          notesHint: T.notesHint!,
+          proEyebrow: T.proEyebrow!,
+          proTitle: T.proTitle!,
+          proText: T.proText!,
+          proCta: T.proCta!,
+          exported: T.exported!,
+        },
+        proHref: cfg.proHref,
+        file: `shentarot-i-ching-${primary.n}.md`,
+        markdown: () =>
+          sheetMarkdown(
+            T.sheetTitle!,
+            [
+              question.value.trim() ? `**${T.question}:** ${question.value.trim()}` : "",
+              `**${T.primary}:** ${primary.n}. ${primary.name} (${primary.alt})`,
+              primary.guide,
+              `**${T.changing}:** ${changing}`,
+              `**${T.relating}:** ${relating.n}. ${relating.name}`,
+              relating.guide,
+              `**${T.nuclear}:** ${nuclear.n}. ${nuclear.name}`,
+              nuclear.guide,
+            ].filter(Boolean),
+            kit.notes(),
+            T.disclaimer!,
+          ),
+      });
+      const printSheet = el("article", "print-sheet");
+      printSheet.append(
+        el("h1", "", T.sheetTitle!),
+        question.value.trim() ? el("p", "", `${T.question}: ${question.value.trim()}`) : el("p", "", ""),
+        el("p", "", `${T.primary}: ${primary.n}. ${primary.name}`),
+        el("p", "", primary.guide),
+        el("p", "", `${T.changing}: ${changing}`),
+        el("p", "", `${T.relating}: ${relating.n}. ${relating.name}`),
+        el("p", "", relating.guide),
+        el("p", "", `${T.nuclear}: ${nuclear.n}. ${nuclear.name}`),
+        el("p", "", nuclear.guide),
+        el("p", "muted", T.disclaimer!),
+      );
+      out.replaceChildren(board, meta, kit.wrap, printSheet);
+    };
+
+    const throwOne = () => {
+      if (values.length >= 6) return;
+      values.push(tossLine().value);
+      render();
+    };
+    root.querySelector<HTMLButtonElement>("[data-throw]")!.onclick = throwOne;
+    root.querySelector<HTMLButtonElement>("[data-all]")!.onclick = () => {
+      while (values.length < 6) values.push(tossLine().value);
+      render();
+    };
+    root.querySelector<HTMLButtonElement>("[data-reset]")!.onclick = () => {
+      values.length = 0;
+      render();
+    };
+    drawLines();
+  }
+</script>

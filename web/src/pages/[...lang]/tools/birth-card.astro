@@ -42,20 +42,21 @@ const jsonLd = [{
   lang={lang}
   jsonLd={jsonLd}
 >
-  <header class="page-head center">
+  <header class="page-head center no-print">
     <p class="eyebrow">{t("freeTool")}</p>
     <h1>{t("birth.h1")}</h1>
     <p class="lead">{t("birth.lead")}</p>
+    <p class="muted">{t("iching.disclaimer")}</p>
   </header>
   <div data-birth-calculator>
-    <script type="application/json" data-config set:html={JSON.stringify(config).replace(/</g, "\\u003c")} />
-    <div class="panel tool-panel">
+    <script type="application/json" data-config set:html={JSON.stringify({ ...config, reflect: L.ui.reflect, disclaimer: t("iching.disclaimer"), proHref: u("pro"), h1: t("birth.h1") }).replace(/</g, "\\u003c")} />
+    <div class="panel tool-panel no-print">
       <label>{t("birthday")} <input type="date" id="bd" /></label>
       <button class="btn btn-gold" id="go" type="button">{t("birth.button")}</button>
     </div>
     <div id="out" class="center" aria-live="polite" style="margin-top:2rem"></div>
   </div>
-  <section class="section legal guide" aria-labelledby="calculation">
+  <section class="section legal guide no-print" aria-labelledby="calculation">
     <h2 id="calculation">{t("birth.calculation")}</h2>
     <p>{t("birth.example")}</p>
     <p>{t("birth.cases")}</p>
@@ -67,7 +68,7 @@ const jsonLd = [{
       <li><a href={greer}>{t("birth.greerSource")}</a></li>
     </ul>
   </section>
-  <section class="section center">
+  <section class="section center no-print">
     <h2>{L.zodiac.ui.birth.other}</h2>
     <nav class="ctx-links" style="justify-content:center" aria-label={L.zodiac.ui.birth.other}>
       {BIRTH.map((x) => <a href={u(`birth-cards/${slug(x)}`)}>{L.cards[x]!.name}</a>)}
@@ -80,14 +81,20 @@ const jsonLd = [{
   import { type deckForTools } from "../../../lib/data.ts";
   import { birthCards, parseDate, yearCard } from "../../../lib/numerology.ts";
   import { fill } from "../../../i18n/fill.ts";
+  import { reflectionActions, sheetMarkdown, type ReflectCopy } from "../../../lib/reflect-export.ts";
+  import { el } from "../../../lib/cardView.ts";
 
   const root = document.querySelector<HTMLElement>("[data-birth-calculator]");
   if (root) {
-    const { deck, base, cards, text } = readConfig<{
+    const { deck, base, cards, text, reflect, disclaimer, proHref, h1 } = readConfig<{
       deck: ReturnType<typeof deckForTools>;
       base: string;
       cards: string;
       text: { pick: string; note: string; yours: string; year: string };
+      reflect: ReflectCopy;
+      disclaimer: string;
+      proHref: string;
+      h1: string;
     }>(root);
     const input = root.querySelector<HTMLInputElement>("#bd")!;
     const output = root.querySelector<HTMLElement>("#out")!;
@@ -130,10 +137,22 @@ const jsonLd = [{
       const note = document.createElement("p");
       note.className = "muted";
       note.textContent = text.note;
+      const birth = birthCards(y, m, d).map((n) => deck.find((c) => c.n === n)!);
+      const yearly = deck.find((c) => c.n === yearCard(year, m, d))!;
+      const kit = reflectionActions({
+        copy: reflect,
+        proHref,
+        file: "shentarot-birth-cards.md",
+        markdown: () => sheetMarkdown(h1, [text.yours, ...birth.map((c) => c.name), fill(text.year, { year }), yearly.name, text.note], kit.notes(), disclaimer),
+      });
+      const sheet = el("article", "print-sheet");
+      sheet.append(el("h1", "", h1), el("p", "", `${text.yours}: ${birth.map((c) => c.name).join(", ")}`), el("p", "", `${fill(text.year, { year })}: ${yearly.name}`), el("p", "muted", disclaimer));
       output.replaceChildren(
         ...section(text.yours, birthCards(y, m, d)),
         ...section(fill(text.year, { year }), [yearCard(year, m, d)]),
         note,
+        kit.wrap,
+        sheet,
       );
     };
   }
