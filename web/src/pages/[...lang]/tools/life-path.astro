@@ -9,7 +9,7 @@ const L = i18n(lang);
 const { t, url: u } = L;
 
 const text = L.content.lifePath as Record<string, string>;
-const config = JSON.stringify({ view: L.view, deck: meaningDeck(L).filter((c) => c.suit === null), text, share: L.ui.share, t: { pick: t("pickDate"), yours: t("life.yours"), cardFor: t("life.cardFor") } });
+const config = JSON.stringify({ view: L.view, deck: meaningDeck(L).filter((c) => c.suit === null), text, share: L.ui.share, reflect: L.ui.reflect, disclaimer: t("iching.disclaimer"), proHref: u("pro"), t: { pick: t("pickDate"), yours: t("life.yours"), cardFor: t("life.cardFor"), h1: t("life.h1") } });
 const [before, after] = t("life.note").split("{link}");
 ---
 <Base
@@ -19,21 +19,22 @@ const [before, after] = t("life.note").split("{link}");
   crumbs={[[t("toolsCrumb"), "tools"], [t("life.crumb"), "tools/life-path"]]}
   lang={lang}
 >
-  <header class="page-head center">
+  <header class="page-head center no-print">
     <p class="eyebrow">{t("freeTool")}</p>
     <h1>{t("life.h1")}</h1>
     <p class="lead">{t("life.lead")}</p>
     <p class="muted">{t("notFate")}</p>
+    <p class="muted">{t("iching.disclaimer")}</p>
   </header>
   <div data-life>
     <script type="application/json" data-config set:html={config.replace(/</g, "\\u003c")} />
-    <div class="panel tool-panel">
+    <div class="panel tool-panel no-print">
       <label>{t("birthday")} <input type="date" data-bd /></label>
       <button class="btn btn-gold" type="button" data-go>{t("life.button")}</button>
     </div>
     <div class="results" data-out aria-live="polite"></div>
   </div>
-  <section class="section" style="padding-bottom:0">
+  <section class="section no-print" style="padding-bottom:0">
     <h2>{t("life.listTitle")}</h2>
     <ul class="guide-list">
       {Object.entries(text).map(([n, x]) => <li><b>{n}</b>: {x}</li>)}
@@ -47,10 +48,11 @@ const [before, after] = t("life.note").split("{link}");
   import { cardResult, el, readConfig, type View } from "../../../lib/cardView.ts";
   import { fill } from "../../../i18n/fill.ts";
   import { shareButtons, type ShareText } from "../../../lib/share.ts";
+  import { reflectionActions, sheetMarkdown, type ReflectCopy } from "../../../lib/reflect-export.ts";
   import type { MeaningCard } from "../../../lib/data.ts";
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-life]")) {
-    const cfg = readConfig<{ view: View; deck: MeaningCard[]; text: Record<string, string>; share: ShareText & Record<string, string>; t: Record<string, string> }>(root);
+    const cfg = readConfig<{ view: View; deck: MeaningCard[]; text: Record<string, string>; share: ShareText & Record<string, string>; reflect: ReflectCopy; disclaimer: string; proHref: string; t: Record<string, string> }>(root);
     const out = root.querySelector<HTMLElement>("[data-out]")!;
     root.querySelector<HTMLInputElement>("[data-bd]")!.max = new Date().toISOString().slice(0, 10);
     root.querySelector<HTMLButtonElement>("[data-go]")!.onclick = () => {
@@ -64,7 +66,15 @@ const [before, after] = t("life.note").split("{link}");
       const head = el("div", "center");
       head.append(el("p", "eyebrow", cfg.t.yours), el("p", "big-number", String(n)), el("p", "", cfg.text[n]!));
       const img = shareButtons(() => ({ base: cfg.view.base, eyebrow: fill(cfg.share.life!, { n }), title: c.name, text: cfg.text[n]!, cards: [{ id: c.id, name: c.name }], file: `shentarot-life-path-${n}` }), cfg.share);
-      out.replaceChildren(head, cardResult(c, cfg.view, fill(cfg.t.cardFor!, { n }), c.core), img);
+      const kit = reflectionActions({
+        copy: cfg.reflect,
+        proHref: cfg.proHref,
+        file: `shentarot-life-path-${n}.md`,
+        markdown: () => sheetMarkdown(cfg.t.h1!, [`${cfg.t.yours}: ${n}`, cfg.text[n]!, `${fill(cfg.t.cardFor!, { n })}: ${c.name}`, c.core], kit.notes(), cfg.disclaimer),
+      });
+      const sheet = el("article", "print-sheet");
+      sheet.append(el("h1", "", cfg.t.h1!), el("p", "", `${cfg.t.yours}: ${n}`), el("p", "", cfg.text[n]!), el("p", "", `${c.name}: ${c.core}`), el("p", "muted", cfg.disclaimer));
+      out.replaceChildren(head, cardResult(c, cfg.view, fill(cfg.t.cardFor!, { n }), c.core), img, kit.wrap, sheet);
     };
   }
 </script>

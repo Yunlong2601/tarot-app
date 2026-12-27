@@ -83,18 +83,18 @@ export const PRACTICES: WikiPractice[] = [
   },
   {
     id: "i-ching",
-    toolPath: "tools",
+    toolPath: "tools/i-ching",
     en: {
       name: "I Ching",
       native: "易经",
       summary: "The eight trigrams, changing lines and a simple casting guide for contemplative use.",
-      lead: "The I Ching, or Book of Changes, is a classic of images and changing lines. Use it to frame a question, not to outsource a decision.",
+      lead: "The I Ching, or Book of Changes, is a classic of images and changing lines. Cast with the free browser tool, then use the figure to frame a question rather than to outsource a decision.",
     },
     zh: {
       name: "易经",
       native: "易经",
       summary: "八卦、变爻与简易起卦说明，供静心对照使用。",
-      lead: "《易经》是意象与变爻的经典。用它来整理问题，而不是把决定交给卦象。",
+      lead: "《易经》是意象与变爻的经典。可用免费浏览器工具起卦，再用卦象整理问题，而不是把决定交给卦象。",
     },
   },
   {

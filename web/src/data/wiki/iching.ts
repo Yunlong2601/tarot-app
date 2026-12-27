@@ -1,6 +1,6 @@
 import { article, type WikiArticle } from "./types.ts";
 
-const tools = { href: "tools", label: { en: "Free tools hub", zh: "免费工具总览" } };
+const tools = { href: "tools/i-ching", label: { en: "I Ching casting tool", zh: "易经起卦工具" } };
 
 function trigram(
   slug: string,
@@ -179,7 +179,7 @@ export const ICHING_ARTICLES: WikiArticle[] = [
     ],
     meaning: [
       "The yarrow method is slower and was the classical procedure. Coins are a later, simpler substitute. Neither method makes the answer true. The value is the pause: a written question, a made figure, a second look.",
-      "This website does not yet offer an I Ching caster. Until that tool exists, use this guide offline or with physical coins, then return to the trigram pages. Keep the disclaimer: entertainment and self-reflection, not predictions.",
+      "The free I Ching tool on this site casts with three coins in the browser and shows the primary, changing and relating hexagrams. You can also use physical coins with this guide, then return to the trigram pages. Keep the disclaimer: entertainment and self-reflection, not predictions.",
     ],
     prompts: [
       "Can you write the question without asking the book to decide for you?",
@@ -200,7 +200,7 @@ export const ICHING_ARTICLES: WikiArticle[] = [
     ],
     meaning: [
       "蓍草法更慢，是古典程序。金钱卦是后来较简单的替代。两种方法都不能使答案变成真理。价值在于停顿：写下的问题、排出的卦、再看一眼。",
-      "本站尚未提供易经起卦工具。在该工具出现之前，可用此指南离线或以实体硬币尝试，再回到八卦页面。请记住声明：仅供参考与自我反思，并非预测。",
+      "本站免费易经工具在浏览器中用金钱卦起卦，并显示本卦、变爻与之卦。你也可以按此指南用实体硬币尝试，再回到八卦页面。请记住声明：仅供参考与自我反思，并非预测。",
     ],
     prompts: [
       "你能否写下问题，而不要求书替你做决定？",

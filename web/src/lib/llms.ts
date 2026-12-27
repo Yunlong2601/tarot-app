@@ -13,7 +13,7 @@ import { TOPICS } from "./topics.ts";
 const L = i18n("en");
 const { t } = L;
 const link = (path = "") => new URL(path, SITE_URL).href.replace(/\/$/, "") || SITE_URL;
-const TOOLS = ["yes-no", "daily-card", "weekly-draw", "random-card", "combinations", "elements", "birth-card", "year-card", "love-compatibility", "zodiac-tarot", "life-path", "which-card-are-you", "reading-sheet"];
+const TOOLS = ["yes-no", "daily-card", "weekly-draw", "random-card", "combinations", "elements", "birth-card", "year-card", "love-compatibility", "zodiac-tarot", "life-path", "which-card-are-you", "reading-sheet", "i-ching"];
 const GROUPS = ["major", "wands", "cups", "swords", "pentacles"] as const;
 const inGroup = (g: (typeof GROUPS)[number]) => cardIds.filter((id) => (g === "major" ? CARDS[id].arcana === "major" : CARDS[id].suit === g));
 const ctx = (id: CardId) => L.contexts.cards[id as keyof typeof L.contexts.cards];

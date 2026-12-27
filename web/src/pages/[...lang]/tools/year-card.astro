@@ -8,7 +8,7 @@ const { lang } = Astro.props as { lang: Locale };
 const L = i18n(lang);
 const { t, url: u } = L;
 
-const config = JSON.stringify({ view: L.view, deck: meaningDeck(L).filter((c) => c.suit === null), share: L.ui.share, t: { pick: t("pickDate"), cardFor: t("year.cardFor"), question: t("year.question"), next: t("year.next") } });
+const config = JSON.stringify({ view: L.view, deck: meaningDeck(L).filter((c) => c.suit === null), share: L.ui.share, reflect: L.ui.reflect, disclaimer: t("iching.disclaimer"), proHref: u("pro"), t: { pick: t("pickDate"), cardFor: t("year.cardFor"), question: t("year.question"), next: t("year.next"), h1: t("year.h1") } });
 const [before, after] = t("year.how").split("{link}");
 ---
 <Base
@@ -18,22 +18,23 @@ const [before, after] = t("year.how").split("{link}");
   crumbs={[[t("toolsCrumb"), "tools"], [t("year.crumb"), "tools/year-card"]]}
   lang={lang}
 >
-  <header class="page-head center">
+  <header class="page-head center no-print">
     <p class="eyebrow">{t("freeTool")}</p>
     <h1>{t("year.h1")}</h1>
     <p class="lead">{t("year.lead")}</p>
     <p class="muted">{t("notFate")}</p>
+    <p class="muted">{t("iching.disclaimer")}</p>
   </header>
   <div data-year>
     <script type="application/json" data-config set:html={config.replace(/</g, "\\u003c")} />
-    <div class="panel tool-panel">
+    <div class="panel tool-panel no-print">
       <label>{t("birthday")} <input type="date" data-bd /></label>
       <label>{t("year.yearLabel")} <select data-y></select></label>
       <button class="btn btn-gold" type="button" data-go>{t("year.button")}</button>
     </div>
     <div class="results" data-out aria-live="polite"></div>
   </div>
-  <section class="section" style="padding-bottom:0">
+  <section class="section no-print" style="padding-bottom:0">
     <h2>{t("howItWorks")}</h2>
     <p>{before}<a href={u("tools/birth-card")}>{t("year.howLink")}</a>{after}</p>
   </section>
@@ -43,11 +44,12 @@ const [before, after] = t("year.how").split("{link}");
   import { parseDate, yearCard } from "../../../lib/numerology.ts";
   import { cardResult, el, readConfig, type View } from "../../../lib/cardView.ts";
   import { shareButtons, type ShareText } from "../../../lib/share.ts";
+  import { reflectionActions, sheetMarkdown, type ReflectCopy } from "../../../lib/reflect-export.ts";
   import type { MeaningCard } from "../../../lib/data.ts";
   import { fill } from "../../../i18n/fill.ts";
 
   for (const root of document.querySelectorAll<HTMLElement>("[data-year]")) {
-    const cfg = readConfig<{ view: View; deck: MeaningCard[]; share: ShareText & Record<string, string>; t: Record<string, string> }>(root);
+    const cfg = readConfig<{ view: View; deck: MeaningCard[]; share: ShareText & Record<string, string>; reflect: ReflectCopy; disclaimer: string; proHref: string; t: Record<string, string> }>(root);
     const T = cfg.t;
     const byN = (n: number) => cfg.deck.find((c) => c.n === n)!;
     const out = root.querySelector<HTMLElement>("[data-out]")!;
@@ -68,6 +70,15 @@ const [before, after] = t("year.how").split("{link}");
       if (c.question) nodes.push(el("p", "center quint", fill(T.question!, { q: c.question })));
       nodes.push(el("p", "center muted", fill(T.next!, { year: year + 1, name: next.name })));
       nodes.push(shareButtons(() => ({ base: cfg.view.base, eyebrow: fill(cfg.share.year!, { year }), title: c.name, text: c.core, cards: [{ id: c.id, name: c.name }], file: `shentarot-${year}-${c.slug}` }), cfg.share));
+      const kit = reflectionActions({
+        copy: cfg.reflect,
+        proHref: cfg.proHref,
+        file: `shentarot-year-card-${year}.md`,
+        markdown: () => sheetMarkdown(cfg.t.h1!, [fill(T.cardFor!, { year }), c.name, c.core, c.question ? fill(T.question!, { q: c.question }) : "", fill(T.next!, { year: year + 1, name: next.name })].filter(Boolean), kit.notes(), cfg.disclaimer),
+      });
+      const sheet = el("article", "print-sheet");
+      sheet.append(el("h1", "", cfg.t.h1!), el("p", "", `${fill(T.cardFor!, { year })}: ${c.name}`), el("p", "", c.core), el("p", "muted", cfg.disclaimer));
+      nodes.push(kit.wrap, sheet);
       out.replaceChildren(...nodes);
     };
   }
