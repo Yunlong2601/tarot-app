@@ -1,0 +1,90 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ProCta from "../../../components/ProCta.astro";
+import { i18n, langPaths, type Locale } from "../../../i18n/index.ts";
+import { natalCopy } from "../../../i18n/natal.ts";
+import { NATAL_CITIES, cityLabel } from "../../../lib/natal-cities.ts";
+import "../../../styles/natal.css";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const L = i18n(lang);
+const C = natalCopy(lang);
+const zh = lang === "zh-hans" || lang === "zh-hant";
+const config = { copy: C, locale: lang, zh };
+---
+<Base
+  title={C.natalTitle}
+  description={C.natalDescription}
+  path="tools/natal-chart"
+  crumbs={[[L.t("toolsCrumb"), "tools"], [C.natalCrumb, "tools/natal-chart"]]}
+  lang={lang}
+>
+  <header class="page-head center">
+    <p class="eyebrow">{L.t("freeTool")}</p>
+    <h1>{C.natalH1}</h1>
+    <p class="lead">{C.natalLead}</p>
+  </header>
+  <p class="natal-banner"><strong>{C.entertainment}</strong> {C.disclaimer}</p>
+  <div data-natal>
+    <script type="application/json" data-config set:html={JSON.stringify(config).replace(/</g, "\\u003c")} />
+    <div class="natal-tabs no-print" role="tablist" aria-label={C.natalH1}>
+      <button class="btn btn-ghost" type="button" role="tab" data-mode="natal" aria-selected="true">{C.tabNatal}</button>
+      <button class="btn btn-ghost" type="button" role="tab" data-mode="synastry" aria-selected="false">{C.tabSynastry}</button>
+    </div>
+    <form class="panel natal-form no-print" data-form="a">
+      <p class="meta-kicker" data-person-label hidden>{C.personA}</p>
+      <div class="natal-grid">
+        <label>{C.birthDate} <input data-date type="date" required /></label>
+        <label>{C.birthTime} <input data-time type="time" required /></label>
+        <label>{C.city}
+          <select data-city>
+            {NATAL_CITIES.map((city) => <option value={city.id}>{cityLabel(city, zh)}</option>)}
+            <option value="custom">{C.customCity}</option>
+          </select>
+        </label>
+        <label>{C.latitude} <input data-lat type="number" step="0.0001" min="-90" max="90" required /></label>
+        <label>{C.longitude} <input data-lng type="number" step="0.0001" min="-180" max="180" required /></label>
+        <label>{C.zodiac}
+          <select data-zodiac>
+            <option value="tropical">{C.tropical}</option>
+            <option value="sidereal">{C.sidereal}</option>
+          </select>
+        </label>
+      </div>
+      <p class="muted natal-note">{C.timezoneNote}</p>
+    </form>
+    <form class="panel natal-form no-print" data-form="b" hidden>
+      <p class="meta-kicker">{C.personB}</p>
+      <div class="natal-grid">
+        <label>{C.birthDate} <input data-date type="date" required /></label>
+        <label>{C.birthTime} <input data-time type="time" required /></label>
+        <label>{C.city}
+          <select data-city>
+            {NATAL_CITIES.map((city) => <option value={city.id}>{cityLabel(city, zh)}</option>)}
+            <option value="custom">{C.customCity}</option>
+          </select>
+        </label>
+        <label>{C.latitude} <input data-lat type="number" step="0.0001" min="-90" max="90" required /></label>
+        <label>{C.longitude} <input data-lng type="number" step="0.0001" min="-180" max="180" required /></label>
+        <label>{C.zodiac}
+          <select data-zodiac>
+            <option value="tropical">{C.tropical}</option>
+            <option value="sidereal">{C.sidereal}</option>
+          </select>
+        </label>
+      </div>
+    </form>
+    <div class="natal-actions no-print">
+      <button class="btn btn-gold" type="button" data-go>{C.calculate}</button>
+      <button class="btn btn-ghost" type="button" data-sample>{C.resetSample}</button>
+    </div>
+    <p class="muted center natal-note">{C.sampleNote} {C.localOnly}</p>
+    <div data-out aria-live="polite"></div>
+  </div>
+  <div class="no-print"><ProCta lang={lang} /></div>
+</Base>
+
+<script>
+  import "../../../scripts/natal-tool.ts";
+</script>
