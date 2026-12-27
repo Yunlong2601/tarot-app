@@ -51,7 +51,7 @@ export const PRACTICES: WikiPractice[] = [
   },
   {
     id: "western-astrology",
-    toolPath: "astrology",
+    toolPath: "tools/natal-chart",
     en: {
       name: "Western Astrology",
       native: "西方占星",
