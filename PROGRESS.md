@@ -2,6 +2,10 @@
 
 The website now has a browser-only I Ching tool at `/tools/i-ching` (and `/zh-hans/tools/i-ching`) with a three-coin cast, primary, changing, relating and nuclear hexagrams, SVG bars, notes, print/PDF and Markdown export. Life path, birth card, year card and love compatibility gained the same print and Markdown actions plus a Pro Pack link to `/pro`. Calculations stay on the page. Not deployed.
 
+# BaZi and Zi Wei browser tools — 2026-12-26
+
+Added client-side `/tools/bazi` and `/tools/ziwei` pages, with Simplified Chinese routes, a daily lunar almanac, Markdown export, print/PDF, and a link to the Pro Pack. Calculations stay in the browser. Not deployed.
+
 # Web publishing, email capture and Pro Pack funnel — 2026-12-26
 
 The website now has a journal (`/blog`, `/zh-hans/blog`) with four starter articles, RSS feeds, a cookie-free reading-sheet signup, and `/pro` pages for a one-time printable journal pack. `NEWSLETTER_FORM_ACTION` and `PRO_CHECKOUT_URL` stay empty until the owner pastes live URLs. Markdown export and a branded print sheet are on `/read`. This note does not claim a production deploy.

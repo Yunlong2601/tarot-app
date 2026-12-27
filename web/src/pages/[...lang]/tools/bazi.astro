@@ -1,0 +1,62 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ProCta from "../../../components/ProCta.astro";
+import { i18n, langPaths, type Locale } from "../../../i18n/index.ts";
+import { metaCopy } from "../../../i18n/metaphysics.ts";
+import "../../../styles/metaphysics.css";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Locale };
+const L = i18n(lang);
+const C = metaCopy(lang);
+const zh = lang === "zh-hans" || lang === "zh-hant" || lang === "ja";
+const config = { copy: C, locale: lang, zh };
+---
+<Base
+  title={C.baziTitle}
+  description={C.baziDescription}
+  path="tools/bazi"
+  crumbs={[[L.t("toolsCrumb"), "tools"], [C.baziCrumb, "tools/bazi"]]}
+  lang={lang}
+>
+  <header class="page-head center">
+    <p class="eyebrow">{L.t("freeTool")}</p>
+    <h1>{C.baziH1}</h1>
+    <p class="lead">{C.baziLead}</p>
+  </header>
+  <p class="meta-banner"><strong>{C.entertainment}</strong> {C.disclaimer}</p>
+  <div data-bazi>
+    <script type="application/json" data-config set:html={JSON.stringify(config).replace(/</g, "\\u003c")} />
+    <form class="panel tool-panel meta-form no-print" data-form>
+      <div class="meta-grid">
+        <label>{C.calendar}
+          <select data-calendar>
+            <option value="solar">{C.solar}</option>
+            <option value="lunar">{C.lunar}</option>
+          </select>
+        </label>
+        <label>{C.year} <input data-year type="number" min="1900" max="2100" required /></label>
+        <label>{C.month} <input data-month type="number" min="1" max="12" required /></label>
+        <label>{C.day} <input data-day type="number" min="1" max="31" required /></label>
+        <label>{C.time}
+          <span style="display:flex;gap:.4rem">
+            <input data-hour type="number" min="0" max="23" required />
+            <input data-minute type="number" min="0" max="59" required />
+          </span>
+        </label>
+        <label class="muted"><input data-leap type="checkbox" /> {C.leapMonth}</label>
+      </div>
+      <div class="meta-actions">
+        <button class="btn btn-gold" type="button" data-go>{C.calculate}</button>
+        <button class="btn btn-ghost" type="button" data-sample>{C.resetSample}</button>
+      </div>
+    </form>
+    <p class="muted center meta-note">{C.sampleNote} {C.localOnly}</p>
+    <div data-out aria-live="polite"></div>
+  </div>
+  <div class="no-print"><ProCta lang={lang} /></div>
+</Base>
+
+<script>
+  import "../../../scripts/bazi-tool.ts";
+</script>
