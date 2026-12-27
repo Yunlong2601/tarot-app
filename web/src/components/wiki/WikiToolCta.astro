@@ -1,0 +1,19 @@
+---
+import { i18n } from "../../i18n/index.ts";
+import { wikiCopy } from "../../data/wiki/copy.ts";
+import { practiceById, practiceCopy } from "../../data/wiki/index.ts";
+import type { PracticeId, WikiLang } from "../../data/wiki/types.ts";
+
+const { lang, practice } = Astro.props as { lang: WikiLang; practice: PracticeId };
+const C = wikiCopy(lang);
+const P = practiceCopy(practiceById(practice), lang);
+const L = i18n(lang);
+---
+<aside class="panel wiki-tool">
+  <p class="eyebrow">{C.tryTool}</p>
+  <h2>{P.name}</h2>
+  <p>{C.tryToolLead}</p>
+  <p class="action-row">
+    <a class="btn btn-gold" href={L.url(practiceById(practice).toolPath)}>{C.openTool}</a>
+  </p>
+</aside>

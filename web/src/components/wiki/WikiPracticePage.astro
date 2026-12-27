@@ -1,0 +1,87 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProCta from "../ProCta.astro";
+import WikiDisclaimer from "./WikiDisclaimer.astro";
+import WikiToolCta from "./WikiToolCta.astro";
+import { i18n } from "../../i18n/index.ts";
+import { SHENETIC } from "../../lib/site-entities.ts";
+import {
+  articlesFor,
+  localeCopy,
+  practiceById,
+  practiceCopy,
+  wikiCopy,
+  wikiHref,
+  wikiPath,
+} from "../../data/wiki/index.ts";
+import type { PracticeId, WikiLang } from "../../data/wiki/types.ts";
+import "../../styles/wiki.css";
+import "../../styles/funnel.css";
+
+const { lang, practice } = Astro.props as { lang: WikiLang; practice: PracticeId };
+const C = wikiCopy(lang);
+const L = i18n(lang);
+const P = practiceById(practice);
+const copy = practiceCopy(P, lang);
+const articles = articlesFor(practice);
+const path = wikiPath(lang, practice);
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: copy.name,
+    description: copy.summary,
+    inLanguage: lang === "zh-hans" ? "zh-Hans" : "en",
+    url: new URL(L.url(path), Astro.site).href,
+    publisher: SHENETIC,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: lang === "zh-hans" ? `${copy.name}百科是预测吗？` : `Is the ${copy.name} wiki a prediction?`,
+        acceptedAnswer: { "@type": "Answer", text: C.disclaimer },
+      },
+    ],
+  },
+];
+---
+<Base
+  title={`${copy.name} · ${C.wiki} · ShenTarot`}
+  description={`${copy.summary} ${C.entertainment}`}
+  path={path}
+  crumbs={[[C.wiki, wikiPath(lang)], [copy.name, path]]}
+  jsonLd={jsonLd}
+  lang={lang}
+  hreflangLocales={["en", "zh-hans"]}
+>
+  <nav class="wiki-crumbs" aria-label="Breadcrumb">
+    <a href={wikiHref(lang)}>{C.wiki}</a>
+    <span aria-hidden="true"> › </span>
+    <span>{copy.name}</span>
+  </nav>
+  <header class="page-head">
+    <p class="eyebrow">{C.wiki} · {copy.native}</p>
+    <h1>{copy.name}</h1>
+    <p class="lead">{copy.lead}</p>
+    <WikiDisclaimer lang={lang} />
+    <p class="wiki-lang"><a href={wikiHref(lang === "en" ? "zh-hans" : "en", practice)}>{C.otherLanguage}</a></p>
+  </header>
+  <ul class="wiki-grid">
+    {articles.map((item) => {
+      const local = localeCopy(item, lang);
+      return (
+        <li>
+          <a class="panel" href={wikiHref(lang, `${practice}/${item.slug}`)}>
+            <h2>{local.title}</h2>
+            <p>{local.summary}</p>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  <WikiToolCta lang={lang} practice={practice} />
+  <ProCta lang={lang} />
+</Base>

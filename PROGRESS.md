@@ -1,3 +1,7 @@
+# Metaphysics wiki — 2026-12-27
+
+Added a static English and Simplified Chinese wiki at `/wiki` and `/zh-hans/wiki`, with client-side search, seven practice pillars, article pages, tool CTAs and the shared Pro Pack card. Not deployed.
+
 # Western natal chart and synastry — 2026-12-27
 
 Added a client-side `/tools/natal-chart` page, with a Simplified Chinese route, Tropical/Sidereal toggle, city or manual coordinates, SVG wheel, synastry comparison, Markdown export, print/PDF, and a link to the Pro Pack. Calculations stay in the browser. Not deployed.

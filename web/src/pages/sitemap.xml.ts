@@ -8,6 +8,7 @@ import { LEARN_SLUGS, LOCALES, LOCALE_INFO, prefix } from "../i18n/index.ts";
 import { BIRTH } from "../lib/birth.ts";
 import { CONTEXTS } from "../lib/contexts.ts";
 import { SIGNS } from "../lib/zodiac.ts";
+import { wikiSitemapPaths } from "../data/wiki/index.ts";
 
 export const GET: APIRoute = async () => {
   const blogSlugs = [...new Set((await getCollection("blog")).map((post) => post.data.route))];
@@ -65,10 +66,17 @@ export const GET: APIRoute = async () => {
       return `  <url>\n    <loc>${loc(l, p)}</loc>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${loc("en", p)}"/>\n  </url>`;
     }),
   );
+  const wikiLoc = (l: "en" | "zh-hans", p: string) => new URL(`${prefix(l)}${p}`.replace(/\/$/, ""), SITE_URL).href;
+  const wiki = wikiSitemapPaths().flatMap((p) =>
+    (["en", "zh-hans"] as const).map((l) => {
+      const alts = (["en", "zh-hans"] as const).map((a) => `    <xhtml:link rel="alternate" hreflang="${LOCALE_INFO[a].tag}" href="${wikiLoc(a, p)}"/>`).join("\n");
+      return `  <url>\n    <loc>${wikiLoc(l, p)}</loc>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${wikiLoc("en", p)}"/>\n  </url>`;
+    }),
+  );
   const english = ["privacy", "terms", "widget"].map((p) => `  <url><loc>${new URL(p, SITE_URL).href}</loc></url>`);
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...urls, ...english].join("\n")}
+${[...urls, ...wiki, ...english].join("\n")}
 </urlset>
 `;
   return new Response(body, { headers: { "content-type": "application/xml" } });

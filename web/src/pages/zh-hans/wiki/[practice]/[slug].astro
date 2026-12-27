@@ -1,0 +1,14 @@
+---
+import WikiArticlePage from "../../../../components/wiki/WikiArticlePage.astro";
+import { WIKI_ARTICLES } from "../../../../data/wiki/index.ts";
+
+export function getStaticPaths() {
+  return WIKI_ARTICLES.map((article) => ({
+    params: { practice: article.practice, slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+<WikiArticlePage lang="zh-hans" article={article} />
