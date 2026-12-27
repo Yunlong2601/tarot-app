@@ -2,6 +2,10 @@
 
 Added a client-side `/tools/natal-chart` page, with a Simplified Chinese route, Tropical/Sidereal toggle, city or manual coordinates, SVG wheel, synastry comparison, Markdown export, print/PDF, and a link to the Pro Pack. Calculations stay in the browser. Not deployed.
 
+# Human Design chart calculator — 2026-12-27
+
+Added a client-side `/tools/human-design` calculator, with a Simplified Chinese route, BodyGraph SVG, Type/Strategy/Authority/Profile, Markdown export, print/PDF, and the shared Pro Pack CTA. Calculations use the MIT `hd-chart-engine` entry point only. Not deployed.
+
 # I Ching tool and numerology reflection sheets — 2026-12-26
 
 The website now has a browser-only I Ching tool at `/tools/i-ching` (and `/zh-hans/tools/i-ching`) with a three-coin cast, primary, changing, relating and nuclear hexagrams, SVG bars, notes, print/PDF and Markdown export. Life path, birth card, year card and love compatibility gained the same print and Markdown actions plus a Pro Pack link to `/pro`. Calculations stay on the page. Not deployed.

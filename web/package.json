@@ -26,6 +26,7 @@
     "@fontsource/cormorant-garamond": "5.3.0",
     "astro": "^7.4.0",
     "circular-natal-horoscope-js": "^1.1.0",
+    "hd-chart-engine": "^0.1.1",
     "iztro": "^2.7.1",
     "lunar-typescript": "^1.8.8"
   },
