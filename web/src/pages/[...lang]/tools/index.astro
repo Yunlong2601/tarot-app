@@ -4,16 +4,18 @@ import Tabs from "../../../components/Tabs.astro";
 import { BASE } from "../../../config.ts";
 import { i18n, langPaths, type Locale } from "../../../i18n/index.ts";
 import { metaCopy } from "../../../i18n/metaphysics.ts";
+import { hdCopy } from "../../../i18n/human-design.ts";
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Locale };
 const L = i18n(lang);
 const { t, url: u } = L;
 const M = metaCopy(lang);
+const H = hdCopy(lang);
 
 const GROUPS = [
   { id: "readings", hrefs: ["tools/yes-no", "tools/daily-card", "spreads", "tools/weekly-draw", "tools/random-card", "tools/combinations", "tools/elements", "tools/i-ching"] },
-  { id: "birthday", hrefs: ["tools/birth-card", "tools/year-card", "tools/love-compatibility", "tools/zodiac-tarot", "tools/life-path"] },
+  { id: "birthday", hrefs: ["tools/birth-card", "tools/year-card", "tools/love-compatibility", "tools/zodiac-tarot", "tools/life-path", "tools/human-design"] },
   { id: "fun", hrefs: ["tools/which-card-are-you", "cards", "tools/reading-sheet"] },
   { id: "metaphysics", hrefs: ["tools/bazi", "tools/ziwei"] },
 ];
@@ -36,11 +38,13 @@ const ART: Record<string, string[]> = {
   cards: ["major_00_fool", "major_01_magician", "major_02_high_priestess"],
   "tools/bazi": ["major_09_hermit", "major_10_wheel_of_fortune", "major_21_world"],
   "tools/ziwei": ["major_17_star", "major_18_moon", "major_19_sun"],
+  "tools/human-design": ["major_09_hermit", "major_20_judgement", "major_01_magician"],
 };
 const key = (href: string) => href.replace("tools/", "");
 const tile = (href: string) => {
   if (href === "tools/bazi") return { title: M.baziTile, text: M.baziTileText };
   if (href === "tools/ziwei") return { title: M.ziweiTile, text: M.ziweiTileText };
+  if (href === "tools/human-design") return { title: H.tile, text: H.tileText };
   return { title: t(`tools.list.${key(href)}.title`), text: t(`tools.list.${key(href)}.text`) };
 };
 const groupLabel = (id: string) => (id === "metaphysics" ? M.toolsGroup : t(`tools.groups.${id}`));

@@ -1,0 +1,51 @@
+.hd-form { max-width: 46rem; }
+.hd-form .meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.85rem 1rem;
+  width: 100%;
+}
+.hd-form label { display: grid; gap: 0.35rem; font-size: 0.85rem; color: var(--muted); text-align: left; }
+.hd-layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) 1fr;
+  gap: 1.2rem;
+  margin: 1.4rem 0;
+  align-items: start;
+}
+.hd-summary, .hd-side, .hd-table-wrap, .hd-prompts {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  padding: 1rem 1.05rem;
+}
+.hd-summary dl { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.4rem 0.7rem; margin: 0; }
+.hd-summary dt { color: var(--muted); }
+.hd-summary dd { margin: 0; }
+.hd-bodygraph { width: 100%; height: auto; display: block; }
+.hd-bodygraph-bg { fill: rgba(36, 60, 53, 0.04); stroke: var(--line); }
+.hd-channel { fill: none; stroke: rgba(138, 132, 120, 0.35); stroke-width: 3; }
+.hd-channel.is-on { stroke: var(--gold); stroke-width: 4.5; }
+.hd-center polygon { fill: #efe8d8; stroke: #8a8478; stroke-width: 1.4; }
+.hd-center.is-defined polygon { fill: #c9a45a; stroke: #6d5424; }
+.hd-center-name { font: 600 11px/1 var(--sans, sans-serif); fill: #243c35; text-anchor: middle; }
+.hd-center-gates { font: 500 10px/1 var(--sans, sans-serif); fill: #3d4a45; text-anchor: middle; }
+.hd-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.hd-table th, .hd-table td { border-bottom: 1px solid var(--line); padding: 0.4rem 0.35rem; text-align: left; }
+.hd-prompts ol { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.hd-chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.hd-chip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.82rem;
+}
+@media (max-width: 860px) {
+  .hd-layout { grid-template-columns: 1fr; }
+  .hd-summary dl { grid-template-columns: 1fr; }
+}
+@media print {
+  .hd-form, .meta-actions, .pro-cta, .no-print { display: none !important; }
+  .hd-summary, .hd-side, .hd-table-wrap, .hd-prompts { break-inside: avoid; background: #fff; }
+  .hd-bodygraph-bg { fill: #fff; }
+}
